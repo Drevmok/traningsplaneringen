@@ -38,3 +38,5 @@
 **Slice 57:** Oförändrad. **Ingen** knapp «Ställ upp stationen», inget skissblad här. Ändrar ledaren redskap för passet ritas heuristiken (E1); «Använd förslag» → receptets layout igen.
 
 **Slice 68 (C1 D2):** when the club has filled «Föreningens redskap», Redigera redskap marks missing pieces and Bygg hallen (screen + print) shows «Föreningen saknar: …» under the station’s redskap; the library is not filtered and no replacement is suggested.
+
+**Slice 71 (A1 B1 C1 D1 E1 F1):** in Redigera redskap the status row «Föreningen saknar: …» is `#a50` like Bygg hallen (`.modal p.club-missing` beats `.modal p`); the recipe-row label is not coloured. A missing library button keeps its text and has `aria-label` «Lägg till X. Föreningen saknar X» (still clickable); an available one keeps «Lägg till X».
