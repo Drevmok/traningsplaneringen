@@ -23,3 +23,5 @@
 | Mer-knappen | `.more-menu > button` | `components/SessionBuilder.tsx`, `export.css` |
 
 **Slice 66 (A1 B1):** Golvklart → Bygg hallen at 844×390: the map and step panel sit side by side with no page scroll. The sketch shrinks or scrolls inside the panel; the schematic note is hidden while the guide is open. Ordinary Golvklart stays full width.
+
+**Slice 70 (A1 B1):** Kör passet at 844×390: two columns, `.run-script` has real height (~360 px), mini and sketch are readable, clock, Avsluta and nav stay in the viewport, only `.run-script` scrolls. Portrait unchanged.
