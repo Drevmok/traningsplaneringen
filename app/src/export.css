@@ -2150,3 +2150,43 @@
     height: min(92svh, 100%);
   }
 }
+
+/* Slice 70 — Kör passet liggande: två kolumner (klocka/nav vänster, skript höger). Bara skriptet rullar. */
+@media (orientation: landscape) and (max-height: 500px) {
+  .run-pass {
+    display: grid;
+    grid-template-columns: minmax(11rem, 36%) 1fr;
+    grid-template-rows: repeat(9, auto) minmax(0, 1fr);
+    gap: 4px 16px;
+  }
+  .run-pass > * {
+    grid-column: 1;
+  }
+  .run-pass .run-script {
+    grid-column: 2;
+    grid-row: 1 / span 10;
+    width: auto;
+    margin: 0;
+  }
+  .run-pass .run-nav {
+    grid-row: 10;
+    align-self: end;
+  }
+  .run-pass h1 {
+    margin: 0 auto;
+    font-size: clamp(1.1rem, 3.2vw, 1.5rem);
+  }
+  .run-clock {
+    margin: 0 auto;
+    font-size: clamp(2.5rem, 12vw, 4.5rem);
+  }
+  .run-script .run-hall-mini {
+    width: min(100%, calc(36svh * 1.6));
+  }
+  .run-hall-mini .hall-canvas {
+    max-height: 36svh;
+  }
+  .run-script .station-sketch {
+    max-height: 40svh;
+  }
+}
