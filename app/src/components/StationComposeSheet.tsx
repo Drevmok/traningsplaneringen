@@ -265,7 +265,7 @@ export function StationComposeSheet({
                     disabled={disabled}
                     aria-label={
                       clubAvail && !clubAvail.has(piece.id)
-                        ? UI.clubMissingAria.replace('{label}', piece.labelSv)
+                        ? UI.clubMissingAria.replaceAll('{label}', piece.labelSv)
                         : UI.composeAddPiece.replace('{label}', piece.labelSv)
                     }
                     onClick={() => addPiece(piece.id)}
