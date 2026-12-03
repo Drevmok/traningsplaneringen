@@ -1,6 +1,6 @@
 # Slice 72 — beslut
 
-**Status:** **FÖRESLAGEN** (inte låst). Bas: main @ `74d4cf7`. Gren: `slice-72-docs`. Detaljer i `README.md` och `HANDOFF.md`.
+**Status:** **LÅST** 2026-12-03 21:23. Bas: main @ `74d4cf7`. Gren: `slice-72-docs`. Detaljer i `README.md` och `HANDOFF.md`.
 
 Docs förslag (★): **A1 B1 C1 D1 E1 F1**.
 
@@ -15,6 +15,6 @@ Docs förslag (★): **A1 B1 C1 D1 E1 F1**.
 
 Avvisat om ★ låses: A2, A3, B2, B3, C2, C3, D2, D3, E2, E3, F2, F3.
 
-**Lås:**
+**Lås:** Christoffer, 2026-12-03 21:23, ordagrant: «Ja, lås A1 B1 C1 D1 E1 F1» (vidarebefordrat av Träningsplaneraren - PO).
 
 >
