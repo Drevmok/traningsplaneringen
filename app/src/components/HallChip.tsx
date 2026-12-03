@@ -12,6 +12,8 @@ import {
 } from '../data/equipmentPieces'
 import { getActivityById } from '../data/seedActivities'
 import { VisualIcon } from '../icons'
+import { markerSketch } from '../lib/stationCards'
+import { StationSketch } from './StationSketch'
 import type { SessionItem } from '../types'
 
 interface Props {
@@ -61,6 +63,7 @@ export function HallChip({
       }
   const experienced = Boolean(activity?.experiencedCoachOnly)
   const isCanvas = variant === 'canvas'
+  const sketch = isCanvas ? markerSketch(item) : undefined
   const hasEquipment =
     Array.isArray(item.stationEquipment) && item.stationEquipment.length > 0
 
@@ -96,7 +99,7 @@ export function HallChip({
 
   return (
     <div
-      className={`hall-chip hall-chip--${variant}${selected ? ' is-selected' : ''}${missing ? ' is-missing' : ''}${!movable ? ' is-readonly' : ''}${dragging ? ' is-dragging' : ''}${experienced && isCanvas ? ' has-erfaren' : ''}`}
+      className={`hall-chip hall-chip--${variant}${selected ? ' is-selected' : ''}${missing ? ' is-missing' : ''}${!movable ? ' is-readonly' : ''}${dragging ? ' is-dragging' : ''}${experienced && isCanvas ? ' has-erfaren' : ''}${sketch ? ' has-sketch' : ''}`}
       style={{
         background: colors.bg,
         borderColor: colors.border,
@@ -141,6 +144,12 @@ export function HallChip({
             >
               {UI.hallExperiencedShort}
             </span>
+          )}
+          {/* Slice 72: ovanifrån-miniatyr — CSS shows only on Golvklart + print, never in Kör-mini */}
+          {sketch && (
+            <div className="hall-chip-sketch">
+              <StationSketch slots={sketch.slots} layout={sketch.layout} />
+            </div>
           )}
           {/* Slice 14: under-markör redskap — CSS shows only on Golvklart + print */}
           {equipmentLines.length > 0 && (

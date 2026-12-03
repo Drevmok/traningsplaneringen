@@ -820,7 +820,8 @@
   overflow: hidden;
 }
 
-.run-hall-mini .hall-chip-equipment {
+.run-hall-mini .hall-chip-equipment,
+.run-hall-mini .hall-chip-sketch {
   display: none !important;
 }
 

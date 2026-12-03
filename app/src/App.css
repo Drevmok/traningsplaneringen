@@ -1697,6 +1697,40 @@
   top: calc(100% + 0.85rem + 4px);
 }
 
+/* Slice 72 — ovanifrån-miniatyr under märket (ersätter redskapsraderna); dold i redigering */
+.hall-chip--canvas .hall-chip-sketch {
+  display: none;
+  position: absolute;
+  left: 50%;
+  top: calc(100% + 0.85rem + 4px);
+  transform: translateX(-50%);
+  width: 64px;
+  pointer-events: none;
+}
+
+.hall-chip-sketch .station-sketch-wrap {
+  margin: 0;
+}
+
+.hall-chip-sketch .station-sketch {
+  width: 100%;
+  max-width: none;
+  min-height: 0;
+  border-radius: 4px;
+}
+
+.hall-chip-sketch figcaption {
+  display: none;
+}
+
+.hall-canvas.is-floor .hall-chip--canvas .hall-chip-sketch {
+  display: block;
+}
+
+.hall-chip--canvas.has-sketch .hall-chip-equipment {
+  display: none !important;
+}
+
 .hall-chip--canvas .hall-chip-rank {
   position: absolute;
   top: -6px;
@@ -2306,6 +2340,10 @@
     font-size: 0.65rem;
     max-width: 10ch;
     color: #0f172a;
+  }
+
+  .hall-chip--canvas .hall-chip-sketch {
+    display: block !important;
   }
 
   /* Slice 14 — equipment after short title under markör */
