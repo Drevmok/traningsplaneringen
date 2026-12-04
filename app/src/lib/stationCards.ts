@@ -4,7 +4,7 @@ import { getEquipmentPiece } from '../data/equipmentPieces'
 import { getActivityById } from '../data/seedActivities'
 import { placeableItems } from './hall'
 import { layoutForStation } from '../data/stationLayout'
-import type { Session, StationEquipmentSlot, StationLayout } from '../types'
+import type { Session, SessionItem, StationEquipmentSlot, StationLayout } from '../types'
 
 export interface StationCardModel {
   rank: number
@@ -28,6 +28,16 @@ export function equipmentLine(slots: StationEquipmentSlot[] | undefined): string
       return stationEquipmentLabelText(label, slot.count)
     })
     .join(' · ')
+}
+
+/** Slice 72 — StationSketch input for the marker miniature (same rule as runStationSketch: förslag counts). */
+export function markerSketch(
+  item: SessionItem,
+): { slots: StationEquipmentSlot[]; layout?: StationLayout } | undefined {
+  const activity = getActivityById(item.activityId)
+  const slots = item.stationEquipment ?? activity?.defaultStationEquipment
+  if (!slots?.length) return undefined
+  return { slots, layout: layoutForStation(activity, item.stationEquipment) }
 }
 
 /** Teknik stations in pass order. The number is the order, not the map position. */

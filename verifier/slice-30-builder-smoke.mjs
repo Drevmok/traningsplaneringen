@@ -305,8 +305,26 @@ await attempt('5', 'Golvklart', async () => {
   await page.waitForTimeout(400)
   const deckText = await page.locator('body').innerText()
   check('5a', 'Golvklart / stationskort show no Källa and no Behöver granskas', !/Källa:/.test(deckText) && !/Behöver granskas/.test(deckText))
-  // Slice 51: stationskort (Helskär) left in Slice 44; Golvklart lists each station's redskap under its marker instead of a sketch.
-  check('31b', 'Golvklart lists the own drill\'s redskap (Slice 56: saved at add → Trampett; before: 2× Rockring)', /2× Rockring/.test(deckText) || /Trampett/.test(deckText))
+  // Slice 72 (B1 locked): at the marker Golvklart now shows the ovanifrån-miniatyr (.hall-chip-sketch) instead of the redskap text rows;
+  // the redskap list stays in the station card (print) and in Förrådslista (31c, 31d), so coverage is kept.
+  const floorSketch = await page.locator('.hall-canvas.is-floor .hall-chip--canvas.has-sketch .hall-chip-sketch').evaluateAll((els) => els.map((e) => getComputedStyle(e).display))
+  const floorRows = await page.locator('.hall-canvas.is-floor .hall-chip--canvas.has-sketch .hall-chip-equipment').evaluateAll((els) => els.map((e) => getComputedStyle(e).display))
+  check('31b', 'Golvklart shows the own drill\'s miniature at the marker (Slice 72 B1: .hall-chip-sketch, redskap rows hidden)', floorSketch.length > 0 && floorSketch.every((d) => d === 'block') && floorRows.every((d) => d === 'none'), `sketch=${floorSketch.join(',')} rows=${floorRows.join(',')}`)
+  // 31c: the station card (print pass sheet) still lists the own drill's redskap.
+  await page.evaluate(() => { window.print = () => {} })
+  await page.getByRole('button', { name: /Skriv ut passet/ }).first().click()
+  await page.locator('.print-host .pass-station').first().waitFor({ state: 'attached' })
+  const cardText = (await page.locator('.print-host .pass-station').allTextContents()).join(' | ')
+  check('31c', 'Station card still lists the own drill\'s redskap (Slice 56: Trampett; before: 2× Rockring)', /2× Rockring/.test(cardText) || /Trampett/.test(cardText), cardText.slice(0, 120))
+  // 31d: Förrådslista (Golvklart button) still lists the pieces.
+  await page.reload()
+  await page.getByRole('button', { name: /Fortsätt/ }).first().click()
+  await builderAction(page, 'Hallöversikt')
+  await page.getByRole('button', { name: 'Golvklart', exact: true }).first().click()
+  await page.getByRole('button', { name: /förrådslista/i }).first().click()
+  await page.locator('.forradslista-row').first().waitFor()
+  const fl = (await page.locator('.forradslista-row').allTextContents()).join(' · ')
+  check('31d', 'Förrådslista from Golvklart still lists the own drill\'s redskap', /2× Rockring/.test(fl) || /Trampett/.test(fl), fl.slice(0, 120))
   await shot(page, 'golvklart_sketch')
   await page.keyboard.press('Escape')
   await page.goto(BASE)
