@@ -19,17 +19,17 @@ Statuses: `Proposed` · `Approved` · `Locked` · `In flight` · `Declined` · `
 
 ## Proposed
 
-Scout outside sweep 2026-11 #1–#3 are **Shipped** (Slices 61–63). **Stationer 17 nov 2026** S1–S2 are **Shipped** as Slice 64 (main `6698a63`, PR #72). S3 is **Shipped** as Slice 65 (main `d347892`, PR #73). Slice 66 (the two Slice 65 QM findings) is **Shipped** (main `329a259`, PR #74). S6 is **Shipped** as Slice 67 (main `0f3be79`, PR #75). S9 is **Shipped** as Slice 68 (main `83965f7`, PR #76 + hotfix #77). S4 is **Shipped** as Slice 69 (main `68a8fe2`, PR #78). Slice 70 is **Shipped** (main `aac95db`, PR #79). Slice 71 is **Shipped** (main `74d4cf7`, PR #80). S5 is **Approved** as Slice 72 pack **FÖRESLAGEN** (full text under **Approved**). Open items are S7 and S8 below.
+Scout outside sweep 2026-11 #1–#3 are **Shipped** (Slices 61–63). **Stationer 17 nov 2026** S1–S2 are **Shipped** as Slice 64 (main `6698a63`, PR #72). S3 is **Shipped** as Slice 65 (main `d347892`, PR #73). Slice 66 (the two Slice 65 QM findings) is **Shipped** (main `329a259`, PR #74). S6 is **Shipped** as Slice 67 (main `0f3be79`, PR #75). S9 is **Shipped** as Slice 68 (main `83965f7`, PR #76 + hotfix #77). S4 is **Shipped** as Slice 69 (main `68a8fe2`, PR #78). Slice 70 is **Shipped** (main `aac95db`, PR #79). Slice 71 is **Shipped** (main `74d4cf7`, PR #80). S5 is **Shipped** as Slice 72 (PR #81, `5f02ecc`, live 2026-12-04). Open items are S7 and S8 below.
 
 ### Stationer 17 nov 2026 (PO-genomgång) — visual stations for new leaders
 
-**Source:** PO-genomgång 2026-11-17, plus Christoffer 2026-11-20 (S3 was Approved as Slice 65, now Shipped; S9 Proposed), 2026-11-22 (Slice 66 Approved, now Shipped), 2026-11-23 (S6 Approved as Slice 67, now Shipped), 2026-11-25 (S9 Approved as Slice 68, now Shipped), 2026-11-28 (S4 Approved as Slice 69, now Shipped) and 2026-12-01 (Slice 70 and 71 Approved, now Shipped; S5 Approved as Slice 72 pack FÖRESLAGEN). Numbered **S1–S9** so they do not collide with Scout outside sweep 2026-11 #1–#3 (already Shipped). Goal: new leaders should understand the stations visually and be able to set up the hall.
+**Source:** PO-genomgång 2026-11-17, plus Christoffer 2026-11-20 (S3 was Approved as Slice 65, now Shipped; S9 Proposed), 2026-11-22 (Slice 66 Approved, now Shipped), 2026-11-23 (S6 Approved as Slice 67, now Shipped), 2026-11-25 (S9 Approved as Slice 68, now Shipped), 2026-11-28 (S4 Approved as Slice 69, now Shipped) and 2026-12-01 (Slice 70 and 71 Approved, now Shipped) and 2026-12-04 (S5 Approved as Slice 72, now Shipped). Numbered **S1–S9** so they do not collide with Scout outside sweep 2026-11 #1–#3 (already Shipped). Goal: new leaders should understand the stations visually and be able to set up the hall.
 
-S1 and S2 are **Shipped** as **Slice 64** (main `6698a63`, PR #72; pack `slice-64/`). S3 is **Shipped** as **Slice 65** (main `d347892`, PR #73; pack `slice-65/`). The two Slice 65 QM findings are **Shipped** as **Slice 66** (main `329a259`, PR #74; pack `slice-66/`). S6 is **Shipped** as **Slice 67** (main `0f3be79`, PR #75, 2026-11-24; pack `slice-67/`). S9 is **Shipped** as **Slice 68** (PR #76, merge `80b0fb9`, 2026-11-25; hotfix PR #77, main `83965f7`, 2026-11-26; pack `slice-68/`). S4 is **Shipped** as **Slice 69** (PR #78, main `68a8fe2`, 2026-11-28; pack `slice-69/`). Slice 70 is **Shipped** as **Slice 70** (PR #79, main `aac95db`, 2026-12-01; pack `slice-70/`). Slice 71 is **Shipped** as **Slice 71** (PR #80, main `74d4cf7`, 2026-12-01; pack `slice-71/`). S5 is **Approved** as **Slice 72 pack FÖRESLAGEN** (`slice-72/`). S7 and S8 stay **Proposed**.
+S1 and S2 are **Shipped** as **Slice 64** (main `6698a63`, PR #72; pack `slice-64/`). S3 is **Shipped** as **Slice 65** (main `d347892`, PR #73; pack `slice-65/`). The two Slice 65 QM findings are **Shipped** as **Slice 66** (main `329a259`, PR #74; pack `slice-66/`). S6 is **Shipped** as **Slice 67** (main `0f3be79`, PR #75, 2026-11-24; pack `slice-67/`). S9 is **Shipped** as **Slice 68** (PR #76, merge `80b0fb9`, 2026-11-25; hotfix PR #77, main `83965f7`, 2026-11-26; pack `slice-68/`). S4 is **Shipped** as **Slice 69** (PR #78, main `68a8fe2`, 2026-11-28; pack `slice-69/`). Slice 70 is **Shipped** as **Slice 70** (PR #79, main `aac95db`, 2026-12-01; pack `slice-70/`). Slice 71 is **Shipped** as **Slice 71** (PR #80, main `74d4cf7`, 2026-12-01; pack `slice-71/`). S5 is **Shipped** as **Slice 72** (PR #81, main `5f02ecc`, live 2026-12-04; pack `slice-72/`). S7 and S8 stay **Proposed**.
 
 **Overlap (these stay Parked — see the Parked table):** S1 is not the parked «Kör passet — redskap line»; S4 (Slice 69) is also not that redskap *text* line. S2 is not the parked canvas equipment-count badge; S3 / S5 / S8 do not lift hall-CAD (separate equipment pins; one marker per station stays locked). S9 (Slice 68, Shipped) does not revive Slice 47's removed «Vad finns i hallen ikväll?» or the library filter, and it does not lift the parked custom redskap catalog or the parked Förrådslista station breakdown.
 
-S5 is **Approved** 2026-12-01 (Christoffer, «Godkänn S5 Ovanifrån-mini») as **Slice 72 pack FÖRESLAGEN**. Full text under **Approved**.
+S5 is **Shipped** as **Slice 72** (PR #81, main `5f02ecc`, live 2026-12-04; pack `slice-72/`). Full text under **Shipped**.
 
 #### S7. Rotationsklocka med grupper — Effort **L** — **Proposed**
 
@@ -274,7 +274,7 @@ Full write-up under **Shipped**. Not re-listed here.
 
 Full write-up under **Shipped**. Not re-listed here.
 
-### Stationer 17 nov 2026 — S1–S3 **Shipped** as **Slices 64–65**; QM-fynd **Shipped** as **Slice 66**; S6 **Shipped** as **Slice 67**; S9 **Shipped** as **Slice 68**; S4 **Shipped** as **Slice 69**; Slice 70–71 **Shipped**; S5 **Approved** as Slice 72 pack FÖRESLAGEN
+### Stationer 17 nov 2026 — S1–S3 **Shipped** as **Slices 64–65**; QM-fynd **Shipped** as **Slice 66**; S6 **Shipped** as **Slice 67**; S9 **Shipped** as **Slice 68**; S4 **Shipped** as **Slice 69**; Slice 70–71 **Shipped**; S5 **Shipped** as **Slice 72** (PR #81, `5f02ecc`)
 
 **S1–S2** were **Approved 2026-11-17** (Christoffer, via PO) and are now **Shipped** as **Slice 64** (PR #72, merge `6698a63`, 2026-11-20; pack `slice-64/`). LÅST 2026-11-17 (A1 B1 C1 D1 E1 F1). Full write-up under **Shipped**.
 
@@ -292,7 +292,7 @@ The two Slice 65 QM findings were **Approved 2026-11-22** and are now **Shipped*
 
 **Slice 71** was **Approved 2026-12-01 06:14** (Christoffer, «Godkänn QM-anmärkningarna från Slice 68») and is now **Shipped** as **Slice 71** (PR #80, merge `74d4cf7`, 2026-12-01; pack `slice-71/`). Full write-up under **Shipped**.
 
-**S5** was **Approved 2026-12-01 06:14** (Christoffer, «Godkänn S5 Ovanifrån-mini») as **Slice 72 pack FÖRESLAGEN** (`slice-72/`). S7 and S8 stay **Proposed**.
+**S5** was **Approved 2026-12-01 06:14** (Christoffer, «Godkänn S5 Ovanifrån-mini») and is now **Shipped** as **Slice 72** (PR #81, merge `5f02ecc`, live 2026-12-04; pack `slice-72/`). Full write-up under **Shipped**. S7 and S8 stay **Proposed**.
 
 #### S1. Skiss i Kör passet — Effort **S** — **Shipped → Slice 64** (PR #72, `6698a63`)
 
@@ -326,20 +326,9 @@ Full write-up under **Shipped**. Not re-listed here.
 
 Full write-up under **Shipped**. Not re-listed here.
 
-### S5 — **Approved 2026-12-01** · Slice 72 pack FÖRESLAGEN
+#### S5. Ovanifrån-mini vid märket — Effort **M** — **Shipped → Slice 72** (PR #81, `5f02ecc`)
 
-**Approved 2026-12-01 06:14** (Christoffer, via PO): «Godkänn S5 Ovanifrån-mini». Pack `slice-72/` (FÖRESLAGEN). Slice 70 and 71 are **Shipped**. Not S7 or S8.
-
-#### S5. Ovanifrån-mini vid märket — Effort **M** — **Approved 2026-12-01** · Slice 72 pack FÖRESLAGEN
-
-**Approved 2026-12-01 06:14** (Christoffer, «Godkänn S5 Ovanifrån-mini», via PO). Pack `slice-72/` (FÖRESLAGEN).
-
-- **Title:** A small top-down layout thumbnail at the Golvklart / print marker (the saved station layout, seen from above).
-- **Coach benefit:** On the floor plan the group looks at, each marker shows how that station is built, not only its number and name.
-- **Effort:** M
-- **Simplicity check:** Reuse `StationSketch` / `layoutForStation` in a tight thumbnail; do not add a second layout format.
-- **Standing lock?** Not hall-CAD. The thumbnail sits at the existing station marker; no separate equipment pins on the hall. Parked CAD-lite stays parked.
-- **Suggested slice shape:** See `slice-72/` (FÖRESLAGEN A–F). After S2 (markers already carry icon+text). Watch bundle and marker clutter on a crowded Blå hall. `SLICE_NUMBER = '72'`. Bundle +512 B gzip vs `74d4cf7`.
+Full write-up under **Shipped**. Not re-listed here.
 
 ### Slice 65 QM-fynd — **Shipped → Slice 66** (PR #74, `329a259`)
 
@@ -387,6 +376,7 @@ _(none yet)_
 
 | Idea | Slice | Notes |
 |---|---|---|
+| Ovanifrån-mini vid märket | 72 | **Shipped** 2026-12-04 · PR #81 · merge `5f02ecc`, live 2026-12-04. Pack `slice-72/`. Stationer 17 nov S5. LÅST 2026-12-03 (A1 B1 C1 D1 E1 F1). QM PASS @ `31ba9b1`. Ingen SQL. Bundle +116 B gzip mot `74d4cf7`. Footer «Slice 72». |
 | QM-anmärkningar Slice 68 (saknas-färg och aria i Redigera redskap) | 71 | **Shipped** 2026-12-01 · PR #80 · merge `74d4cf7`. Pack `slice-71/`. Docs ★ A1 B1 C1 D1 E1 F1 (PO valde ★ i autonomt läge 2026-12-01; Christoffer godkände posten 06:14 — inte ett A–F-lås). Ingen SQL. Bundle +10 B gzip mot `aac95db`. Footer «Slice 71». |
 | Liggande läge i Kör passet | 70 | **Shipped** 2026-12-01 · PR #79 · merge `aac95db`. Pack `slice-70/`. Docs ★ A1 B1 C1 D1 E1 F1 (PO valde ★ i autonomt läge 2026-12-01; Christoffer godkände posten 06:14 — inte ett A–F-lås). Ingen SQL. Bundle +144 B gzip mot `68a8fe2`. Footer «Slice 70». |
 | «Du är här»-minikarta i Kör passet | 69 | **Shipped** 2026-11-28 · PR #78 · merge `68a8fe2`. Pack `slice-69/`. Stationer 17 nov S4. LÅST 2026-11-28 (A1 B1 C1 D1 E1 F1). Ingen SQL. Bundle +241 B gzip mot `83965f7`. Footer «Slice 69». |

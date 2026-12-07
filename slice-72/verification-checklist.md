@@ -1,6 +1,6 @@
-# Slice 72 — verifieringschecklista (FÖRESLAGEN: A1 B1 C1 D1 E1 F1)
+# Slice 72 — verifieringschecklista (LÅST + SHIPPED: A1 B1 C1 D1 E1 F1)
 
-Föreslaget A1 B1 C1 D1 E1 F1 — uppdateras vid lås. Ingen SQL. **12 kontroller.**
+Låst A1 B1 C1 D1 E1 F1 (2026-12-03 21:23, «Ja, lås A1 B1 C1 D1 E1 F1»). Shipped PR #81, merge `5f02ecc`, live 2026-12-04. QM PASS @ `31ba9b1`. Ingen SQL. **12 kontroller.**
 
 | # | Kontroll | Förväntat |
 |---|---|---|
