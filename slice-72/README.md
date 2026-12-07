@@ -1,7 +1,7 @@
 # Slice 72 — Ovanifrån-mini vid märket
 
 **App:** Träningsplaneraren
-**Status:** **FÖRESLAGEN** (inte låst). Bas: main @ `74d4cf7` (Slice 71 live, PR #80, footer «Slice 71»). Gren: `slice-72-docs`.
+**Status:** **LÅST + SHIPPED**. Låst 2026-12-03 21:23 (Christoffer, «Ja, lås A1 B1 C1 D1 E1 F1»). Shipped PR #81, merge `5f02ecc`, live 2026-12-04. QM PASS @ `31ba9b1`. Bas vid bygge: main @ `74d4cf7`. Gren: `slice-72-docs`.
 **Uppdrag:** Backlog S5 «Ovanifrån-mini vid märket». Godkänd av Christoffer 1 dec 2026 06:14 (Europe/Stockholm), via PO: «Godkänn S5 Ovanifrån-mini». Inte S7 eller S8.
 **Effort:** **M**. Ingen SQL. Ett märke per station förblir låst. Hall-CAD förblir parkerad. Håll slicen smal.
 
