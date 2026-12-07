@@ -1,7 +1,7 @@
 # Slice 71 — QM-anmärkningar Slice 68
 
 **App:** Träningsplaneraren
-**Status:** **FÖRESLAGEN** (inte låst). Bas: Slice 70:s head (70 byggs först från main @ `68a8fe2`). Gren: `slice-70-71-docs`.
+**Status:** **SHIPPED** (PR #80, merge `74d4cf7`, 2026-12-01). A–F = Docs ★, valda av PO i autonomt läge; inte ett lås av A–F från Christoffer. Posten godkänd av Christoffer 2026-12-01 06:14. Bas: Slice 70:s head (70 byggs först från main @ `68a8fe2`). Gren: `slice-70-71-docs`.
 **Uppdrag:** De två Low-fynden från QM i Slice 68. Godkänd av Christoffer 1 dec 2026 06:14 (Europe/Stockholm), via PO: «Godkänn QM-anmärkningarna från Slice 68». Inte S5, S7 eller S8 (S5 är Approved, pack senare).
 **Effort:** **S**. Ingen SQL. Inte en ny katalog, inte filter i biblioteket, inte ersättningsförslag.
 **Källa:** QM-rapport `/workspace/s68-verify/verifier/slice-68-verify-report.md` (25 nov). Inget AC i Slice 68 bröts; det här är puts. Fynden finns kvar på main `68a8fe2` (hotfix #77 rörde dem inte).

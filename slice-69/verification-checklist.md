@@ -1,6 +1,6 @@
-# Slice 69 — verifieringschecklista (FÖRESLAGEN: A1 B1 C1 D1 E1 F1)
+# Slice 69 — verifieringschecklista (LÅST + SHIPPED: A1 B1 C1 D1 E1 F1)
 
-Föreslaget A1 B1 C1 D1 E1 F1 — uppdateras vid lås. Ingen SQL. **10 kontroller.**
+Låst A1 B1 C1 D1 E1 F1 (2026-11-28 16:49). Shipped PR #78, merge `68a8fe2`. Ingen SQL. **10 kontroller.**
 
 | # | Kontroll | Förväntat |
 |---|---|---|
