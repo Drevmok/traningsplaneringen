@@ -1,6 +1,6 @@
 # Slice 69 — mikrotext (sv)
 
-**Status:** **FÖRESLAGEN** (A1 B1 C1 D1 E1 F1).
+**Status:** **LÅST + SHIPPED** (A1 B1 C1 D1 E1 F1).
 
 Låsta termer orörda (Kör passet, Hallöversikt, Golvklart, Passbyggaren, Redigera redskap, Förrådslista). Återanvänd `UI.buildHallUnplaced` («Saknar plats») — ingen ny saknas-rad.
 

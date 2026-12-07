@@ -1,6 +1,6 @@
-# Slice 71 — HANDOFF till Builder (FÖRESLAGEN: A1 B1 C1 D1 E1 F1)
+# Slice 71 — HANDOFF till Builder (SHIPPED: A1 B1 C1 D1 E1 F1)
 
-**Status:** **FÖRESLAGEN**. Builder bygger när PO skickat byggkortet efter lås (Docs pingar inte Bob). Bas: Slice 70:s mergade main (eller 70:s code-head om 70 inte är main än). Docs-gren `slice-70-71-docs`. **Ingen merge utan Christoffers OK.**
+**Status:** **SHIPPED** (PR #80, merge `74d4cf7`, 2026-12-01). A–F = Docs ★, valda av PO i autonomt läge; inte ett lås av A–F från Christoffer. Posten godkänd av Christoffer 2026-12-01 06:14. Bas: Slice 70:s mergade main (eller 70:s code-head om 70 inte är main än). Docs-gren `slice-70-71-docs`.
 **SQL:** ingen.
 **Bundle:** inom +512 B gzip mot 70:s head (`verifier/tools/build-dists.sh`, `gzip -9`, js+css TOTAL). Uppskattning före bantning +0,02–0,10 kB. Går det över: korta CSS, inte släppa ett fynd, och rapportera — inget undantag utan Christoffers ja.
 **Egen worktree.** Huvudklonen `/workspace/gymnastics-planner` lämnas som den är. Städa den inte, och kör inte Doctor eller smokes därifrån.

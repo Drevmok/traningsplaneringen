@@ -1,6 +1,6 @@
 # Slice 71 — mikrotext (sv)
 
-**Status:** **FÖRESLAGEN** (A1 B1 C1 D1 E1 F1).
+**Status:** **SHIPPED** (A1 B1 C1 D1 E1 F1).
 
 Låsta termer orörda (Redigera redskap, Bygg hallen, Förrådslista, Biblioteket). Synlig rad oförändrad: `UI.clubMissingLine` «Föreningen saknar: {labels}».
 
