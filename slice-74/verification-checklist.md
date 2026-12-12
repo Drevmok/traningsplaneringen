@@ -1,6 +1,6 @@
-# Slice 74 — verifieringschecklista (FÖRESLAGEN)
+# Slice 74 — verifieringschecklista (LÅST: A1 B1 C1 D1 E1 F1)
 
-Status **FÖRESLAGEN**: kontrollerna gäller de ★-svar som Docs föreslår (A1 B1 C1 D1 E1 F1) och uppdateras vid lås. Ingen SQL. **26 kontroller.** Bas main `7ec4cb8`. Körs i 390×844 och 844×390 (och 1280×800 där det står).
+Status **LÅST** A1 B1 C1 D1 E1 F1 (PO:s byggkort 2026-12-12 22:16, se `decisions.md`): kontrollerna gäller A1 B1 C1 D1 E1 F1. Ingen SQL. **26 kontroller.** Bas main `7ec4cb8`. Körs i 390×844 och 844×390 (och 1280×800 där det står).
 
 | # | Kontroll | Förväntat |
 |---|---|---|

@@ -1,6 +1,6 @@
 # Slice 74 — beslut
 
-**Status:** **FÖRESLAGEN**. Ingenting är låst. Bas: main @ `7ec4cb8`. Gren: `slice-74-docs`. Detaljer i `README.md`, `glb-contract.md` och `HANDOFF.md`.
+**Status:** **LÅST** A1 B1 C1 D1 E1 F1 (alla ★). Bas: main @ `7ec4cb8`. Gren: `slice-74-docs`. Detaljer i `README.md`, `glb-contract.md` och `HANDOFF.md`.
 
 Godkänd som slice av Christoffer 2026-12-12 21:50 (via PO): «Kör på med essa data idag, så släpper 3D senare och godkänn storlek och kör på nu.» Det är **inte** ett A–F-lås.
 
@@ -42,3 +42,9 @@ Godkänd som slice av Christoffer 2026-12-12 21:50 (via PO): «Kör på med essa
 Om alla ★: «Ja, lås A1 B1 C1 D1 E1 F1».
 
 Avvisas om ★ låses: A2, A3, B2, B3, C2, C3, D2, D3, D4, E2, E3, F2, F3.
+
+## Lås
+
+Låst **A1 B1 C1 D1 E1 F1** enligt PO:s byggkort 2026-12-12 22:16. Christoffers godkännande 2026-12-12 22:14 (via PO), ordagrant: «Ja, godkänn de 4 modellerna och låt Byggare Bob lägga in dem och bygga Slice 74 (får pusha slice-74-code och öppna PR, ingen merge)». Avvisat: A2, A3, B2, B3, C2, C3, D2, D3, D4, E2, E3, F2, F3.
+
+**Leverans av `.glb` (F1):** enligt samma godkännande lägger Bob in Modellmakarns fyra godkända filer i kod-PR:en (`app/public/models/`, oförändrade, inga egna modeller).

@@ -1,7 +1,9 @@
-import { useState, type ReactNode } from 'react'
+import { useState, type ComponentType, type ReactNode } from 'react'
+import { createPortal } from 'react-dom'
 import {
   BLOCK_LABELS,
   stationEquipmentLabelText,
+  SLICE_NUMBER,
   UI,
 } from '../data/blockMeta'
 import {
@@ -18,6 +20,7 @@ import { CoachTipStrip } from './CoachTipStrip'
 import { VisualIcon } from '../icons'
 import { EquipmentIcon } from './equipmentMark'
 import { StationSketch } from './StationSketch'
+import { hasPilotPiece, webglAvailable } from '../lib/station3d/pilot'
 import { layoutForStation } from '../data/stationLayout'
 import { floorTip, validateActivityTip } from '../data/activityTips'
 import { getActivityById } from '../data/seedActivities'
@@ -73,6 +76,8 @@ export function ActivityDetail({
 }: Props) {
   const [editingDuration, setEditingDuration] = useState(false)
   const [duration, setDuration] = useState(activity.durationMinutesDefault)
+  /** Slice 74 (A1/E1): button not in Golvklart (floor); null = closed; the sheet component arrives with the lazy chunk; false = the chunk failed. */
+  const [view3d, setView3d] = useState<null | { Sheet?: ComponentType<{ slots: StationEquipmentSlot[]; layout: ReturnType<typeof layoutForStation>; ui: typeof UI; v: string; onClose: () => void }> | false }>(null)
 
   useBodyScrollLock(true)
 
@@ -144,6 +149,21 @@ export function ActivityDetail({
           min
         </p>
         {sketchSlots.length > 0 && <StationSketch slots={sketchSlots} layout={layoutForStation(activity, stationEquipment)} />}
+        {!floor && hasPilotPiece(sketchSlots) && webglAvailable() && (
+          <button
+            type="button"
+            className="btn-secondary"
+            onClick={() => {
+              setView3d({})
+              import('./Station3DSheet').then(
+                (m) => setView3d((v) => v && { Sheet: m.default }),
+                () => setView3d((v) => v && { Sheet: false }),
+              )
+            }}
+          >
+            {UI.view3dOpen}
+          </button>
+        )}
 
         {needsReview && onMarkReviewed && (
           <div className="review-hint">
@@ -344,6 +364,22 @@ export function ActivityDetail({
           )
         )}
       </div>
+      {view3d &&
+        createPortal(
+          view3d.Sheet ? (
+            <view3d.Sheet slots={sketchSlots} layout={layoutForStation(activity, stationEquipment)} ui={UI} v={SLICE_NUMBER} onClose={() => setView3d(null)} />
+          ) : (
+            <div className="modal-backdrop station-compose-backdrop station-layout-backdrop" role="dialog" aria-modal="true" aria-label={UI.view3dTitle}>
+              <div className="modal station-compose-sheet">
+                <p role="status">{view3d.Sheet === false ? UI.view3dFailed : UI.view3dLoading}</p>
+                <button type="button" className="btn-primary" onClick={() => setView3d(null)}>
+                  {UI.view3dClose}
+                </button>
+              </div>
+            </div>
+          ),
+          document.body,
+        )}
     </div>
   )
 }

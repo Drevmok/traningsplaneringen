@@ -94,7 +94,7 @@ export const PASS_LENGTHS = [60, 90, 120] as const
 export type PassLength = (typeof PASS_LENGTHS)[number]
 
 /** Slice 35: the one slice number for the footer label and the «Tyck till» mail version line. */
-export const SLICE_NUMBER = '73'
+export const SLICE_NUMBER = '74'
 
 /** UI chrome — Docs ui-chrome.sv.md + Christoffer terminology (pass / gymnaster) */
 export const UI = {
@@ -340,6 +340,15 @@ export const UI = {
   // Slice 57 — saved station sketch (A2 own sheet; slice-57/content/microcopy.sv.md)
   stationLayoutOpen: 'Ställ upp stationen',
   stationLayoutTitle: 'Så ska stationen stå',
+  view3dOpen: 'Visa i 3D',
+  view3dTitle: '3D-vy',
+  view3dLoading: 'Laddar 3D …',
+  view3dHint: 'Dra för att vrida. Nyp för att zooma.',
+  view3dReset: 'Återställ vy',
+  view3dClose: 'Stäng',
+  view3dBoxes: 'Visas som låda: {lista}',
+  view3dFailed: '3D-vyn kunde inte laddas. Skissen visas i stället.',
+  view3dCanvasAria: '3D-vy av stationen',
   stationLayoutDone: 'Klar',
   stationLayoutHint: 'Dra redskapen dit de ska stå. Ansats till vänster, landning till höger. Stapla med Höjd.',
   stationLayoutRaise: 'Höjd +',

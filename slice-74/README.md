@@ -1,7 +1,7 @@
 # Slice 74 — 3D-pilot för stationsbild (S8)
 
 **App:** Träningsplaneraren
-**Status:** **FÖRESLAGEN** (väntar på Christoffers lås av A–F). Bas: main @ `7ec4cb8` (Slice 73 live, PR #84, footer «Slice 73»). Gren: `slice-74-docs`.
+**Status:** **LÅST** A1 B1 C1 D1 E1 F1 (PO:s byggkort 2026-12-12 22:16, se `decisions.md`). Bas: main @ `7ec4cb8` (Slice 73 live, PR #84, footer «Slice 73»). Gren: `slice-74-docs`.
 **Uppdrag:** Backlog S8 «3D-vy med Modellmakarns .glb per redskap». Godkänd av Christoffer 2026-12-12 21:50, via PO, ordagrant: «Kör på med essa data idag, så släpper 3D senare och godkänn storlek och kör på nu.»
 **Det betyder (PO):** «3D senare»-låset från Slice 57 är släppt. Storleksundantag över +512 B gzip är godkänt **för 3D-delen**. Piloten gäller fyra redskap: `eq-kilmatta`, `eq-madrass`, `eq-satsbrada`, `eq-plint`.
 **Effort:** **L**. Ny beroende (Three.js), nya filer, Modellmakarn levererar fyra `.glb`. Ingen SQL. Större slice: kräver Christoffers lås i Docs-chatten (PROJECT.md).

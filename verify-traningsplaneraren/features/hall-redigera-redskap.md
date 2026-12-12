@@ -40,3 +40,5 @@
 **Slice 68 (C1 D2):** when the club has filled «Föreningens redskap», Redigera redskap marks missing pieces and Bygg hallen (screen + print) shows «Föreningen saknar: …» under the station’s redskap; the library is not filtered and no replacement is suggested.
 
 **Slice 71 (A1 B1 C1 D1 E1 F1):** in Redigera redskap the status row «Föreningen saknar: …» is `#a50` like Bygg hallen (`.modal p.club-missing` beats `.modal p`); the recipe-row label is not coloured. A missing library button keeps its text and has `aria-label` «Lägg till X. Föreningen saknar X» (still clickable); an available one keeps «Lägg till X».
+
+**Slice 74 (3D-pilot):** Stationsdetaljen (inte i Golvklart) har «Visa i 3D» under skissen när stationen har kilmatta, madrass, satsbräda eller plint och WebGL finns; bladet «3D-vy» (`.view3d-sheet`, lazy chunk `Station3DSheet-*`) laddar bara behövda `models/<id>.glb?v=74`, övriga redskap blir grå lådor («Visas som låda: …»), fel ger «3D-vyn kunde inte laddas. Skissen visas i stället.».

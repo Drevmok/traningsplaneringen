@@ -3208,3 +3208,15 @@
 
 .club-missing{color:#a50}
 .modal p.club-missing{color:#a50}
+
+/* Slice 74 C1 — 3D-vy: the canvas fills the sheet; drag rotates, so no touch scrolling on it. */
+.view3d-canvas {
+  display: block;
+  width: 100%;
+  height: min(60svh, calc(100svh - 270px), 520px);
+  touch-action: none;
+  border-radius: 8px;
+}
+.view3d-canvas[hidden] {
+  display: none;
+}

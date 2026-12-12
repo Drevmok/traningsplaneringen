@@ -1,6 +1,6 @@
 # Slice 74 — .glb-kontrakt för Modellmakarn
 
-**Status:** FÖRESLAGEN (följer lås av D1 och F1; måtten kan justeras av Christoffer). Gäller fyra filer. Allt du behöver står här.
+**Status:** LÅST med D1 och F1 (2026-12-12). De fyra filerna är godkända av Christoffer 2026-12-12 22:14. Gäller fyra filer. Allt du behöver står här.
 
 ## 1. Filer och sökvägar
 

@@ -1,6 +1,6 @@
-# Slice 74 — HANDOFF till Builder (FÖRESLAGEN)
+# Slice 74 — HANDOFF till Builder (LÅST: A1 B1 C1 D1 E1 F1)
 
-**Status:** **FÖRESLAGEN**. Bygg inte förrän Christoffer låst A–F (`decisions.md`) och PO skickat byggkortet. Bas main @ `7ec4cb8`, docs-gren `slice-74-docs`. **Ingen merge utan Christoffers OK.**
+**Status:** **LÅST** A1 B1 C1 D1 E1 F1 (PO:s byggkort 2026-12-12 22:16, se `decisions.md`). Bas main @ `7ec4cb8`, docs-gren `slice-74-docs`. **Ingen merge utan Christoffers OK.**
 **SQL:** ingen. Delningsformatet och `StationLayout` är oförändrade.
 **Bundle (★ D1):** ingången (index-js + css) ≤ **+512 B gzip** mot `7ec4cb8`. 3D-chunken ≤ **220 KB gzip**, mäts och rapporteras. Räkna ingång och chunk var för sig (`build-dists.sh` TOTAL räknar all JS).
 **Egen worktree från `7ec4cb8`.** Huvudklonen `/workspace/gymnastics-planner` lämnas som den är.
