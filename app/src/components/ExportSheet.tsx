@@ -8,11 +8,12 @@ import { PassPrint } from './PassPrint'
 
 interface Props {
   session: Session
+  onChange: (session: Session) => void
   onClose: () => void
 }
 
 /** Slice 44 E1: «Dela» = Kopiera länk + Skriv ut passet. */
-export function ExportSheet({ session, onClose }: Props) {
+export function ExportSheet({ session, onChange, onClose }: Props) {
   const [url, setUrl] = useState<string | null>(null)
   const [copied, setCopied] = useState(false)
   const [copyFailed, setCopyFailed] = useState(false)
@@ -54,6 +55,20 @@ export function ExportSheet({ session, onClose }: Props) {
             ×
           </button>
           <h2>{UI.export}</h2>
+
+          <section className="export-block">
+            <h3>{UI.handoverTitle}</h3>
+            <p>{UI.handoverNoteHint}</p>
+            <textarea
+              className="export-url"
+              rows={3}
+              maxLength={200}
+              placeholder={UI.handoverNotePlaceholder}
+              aria-label={UI.handoverTitle}
+              value={session.notes ?? ''}
+              onChange={(e) => onChange({ ...session, notes: e.target.value })}
+            />
+          </section>
 
           <section className="export-block">
             <h3>{UI.exportShareLink}</h3>

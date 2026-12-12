@@ -1,6 +1,6 @@
-# Slice 71 — verifieringschecklista (FÖRESLAGEN: A1 B1 C1 D1 E1 F1)
+# Slice 71 — verifieringschecklista (SHIPPED: A1 B1 C1 D1 E1 F1)
 
-Föreslaget A1 B1 C1 D1 E1 F1 — uppdateras vid lås. Ingen SQL. **8 kontroller.**
+Shipped PR #80, merge `74d4cf7`. A1 B1 C1 D1 E1 F1 = Docs ★ (PO, autonomt läge; inte Christoffers A–F-lås). Ingen SQL. **8 kontroller.**
 
 | # | Kontroll | Förväntat |
 |---|---|---|

@@ -1,7 +1,7 @@
 # Slice 70 — Liggande läge i Kör passet
 
 **App:** Träningsplaneraren
-**Status:** **FÖRESLAGEN** (inte låst). Bas: main @ `68a8fe2` (Slice 69 live, PR #78, footer «Slice 69»). Gren: `slice-70-71-docs`.
+**Status:** **SHIPPED** (PR #79, merge `aac95db`, 2026-12-01). A–F = Docs ★, valda av PO i autonomt läge; inte ett lås av A–F från Christoffer. Posten godkänd av Christoffer 2026-12-01 06:14. Bas: main @ `68a8fe2` (Slice 69 live, PR #78, footer «Slice 69»). Gren: `slice-70-71-docs`.
 **Uppdrag:** Liggande läge i Kör passet. Godkänd av Christoffer 1 dec 2026 06:14 (Europe/Stockholm), via PO: «Godkänn liggande läge i Kör passet». Inte S5, S7 eller S8 (S5 är Approved, pack senare).
 **Effort:** **S**. Ingen SQL. Bara CSS i liggande kort höjd. Stående 390×844 ska vara CSS-identiskt med main.
 **Källa:** QM-rapport `/workspace/s69-verify/verifier/slice-69-verify-report.md` (28 nov, förbefintlig anmärkning — inte ett Slice 69-fel).

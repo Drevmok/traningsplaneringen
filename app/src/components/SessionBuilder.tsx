@@ -820,6 +820,7 @@ export function SessionBuilder({
       {showExport && (
         <ExportSheet
           session={session}
+          onChange={(s) => onChange(withComputedTotal(s))}
           onClose={() => setShowExport(false)}
         />
       )}

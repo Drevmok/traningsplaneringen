@@ -6,6 +6,7 @@ import { clubAvailableSet, clubMissingCopy } from '../lib/clubEquipment'
 import { useClubEquipment } from '../lib/clubEquipmentFetch'
 import { hallSetupSteps } from '../lib/hallSetup'
 import { HallCanvas } from './HallCanvas'
+import { HandoverCard } from './HandoverCard'
 import { StationSketch } from './StationSketch'
 import { equipmentLine, stationCards } from '../lib/stationCards'
 import type { Session } from '../types'
@@ -31,6 +32,7 @@ export function PassPrint({ session }: Props) {
           {session.totalMinutes} min
         </p>
       </header>
+      <HandoverCard session={session} />
       <ol className="pass-timeline">
         {BLOCK_ORDER.map((type) => {
           const block = session.blocks.find((b) => b.type === type)

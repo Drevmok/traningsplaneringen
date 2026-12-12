@@ -1,7 +1,7 @@
 # Slice 69 — «Du är här»-minikarta i Kör passet
 
 **App:** Träningsplaneraren
-**Status:** **FÖRESLAGEN** (inte låst). Bas: main @ `83965f7` (Slice 68 live, PR #76 + hotfix #77; footer «Slice 68»). Gren: `slice-69-docs`.
+**Status:** **LÅST + SHIPPED**. Låst 2026-11-28 16:49 (Christoffer, «Ja, lås A1 B1 C1 D1 E1 F1»). Shipped PR #78, merge `68a8fe2` (2026-11-28). Bas: main @ `83965f7` (Slice 68 live, PR #76 + hotfix #77; footer «Slice 68»). Gren: `slice-69-docs`.
 **Uppdrag:** Backlog S4 «Du är här»-minikarta. Godkänd av Christoffer 28 nov 2026 (Europe/Stockholm), via PO. Inte S5, S7 eller S8.
 **Effort:** **M**. Håll slicen liten. Ingen SQL. Inte en ny editor, inte CAD, inte den parkerade redskapsraden i Kör passet.
 

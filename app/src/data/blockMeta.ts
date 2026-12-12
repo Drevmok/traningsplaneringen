@@ -94,7 +94,7 @@ export const PASS_LENGTHS = [60, 90, 120] as const
 export type PassLength = (typeof PASS_LENGTHS)[number]
 
 /** Slice 35: the one slice number for the footer label and the «Tyck till» mail version line. */
-export const SLICE_NUMBER = '72'
+export const SLICE_NUMBER = '73'
 
 /** UI chrome — Docs ui-chrome.sv.md + Christoffer terminology (pass / gymnaster) */
 export const UI = {
@@ -320,6 +320,12 @@ export const UI = {
   hallDetailCloseAria: 'Stäng stationsdetaljer',
   // Slice 13 — station compose / redskap (locked: docs/station-compose.sv.md)
   stationEquipmentHeading: 'Redskap',
+  handoverTitle: 'Till vikarien',
+  handoverHall: 'Hall',
+  handoverTime: 'Tid',
+  handoverStations: 'Stationer',
+  handoverNoteHint: 'Följer med länken och utskriften. Skriv inga namn på barn.',
+  handoverNotePlaceholder: 'T.ex. var nyckeln finns, vem du ringer',
   stationEquipmentEmpty: 'Inga redskap angivna ännu.',
   stationEquipmentEmptyHint:
     'Lägg till det ni ställer upp — till exempel Trampett och Landningsmatta.',

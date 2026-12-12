@@ -21,6 +21,10 @@ Statuses: `Proposed` · `Approved` · `Locked` · `In flight` · `Declined` · `
 
 Scout outside sweep 2026-11 #1–#3 are **Shipped** (Slices 61–63). **Stationer 17 nov 2026** S1–S2 are **Shipped** as Slice 64 (main `6698a63`, PR #72). S3 is **Shipped** as Slice 65 (main `d347892`, PR #73). Slice 66 (the two Slice 65 QM findings) is **Shipped** (main `329a259`, PR #74). S6 is **Shipped** as Slice 67 (main `0f3be79`, PR #75). S9 is **Shipped** as Slice 68 (main `83965f7`, PR #76 + hotfix #77). S4 is **Shipped** as Slice 69 (main `68a8fe2`, PR #78). Slice 70 is **Shipped** (main `aac95db`, PR #79). Slice 71 is **Shipped** (main `74d4cf7`, PR #80). S5 is **Shipped** as Slice 72 (PR #81, `5f02ecc`, live 2026-12-04). Open items are S7 and S8 below.
 
+### Scout outside sweep 2026-12 (similar apps + unmet demand) — idé 1 **Approved** (Slice 73); övriga **Proposed**
+
+Monthly outside sweep 2026-12-07, live Slice 72 @ `5f02ecc`. Scout draft on box: `scout-drafts/2026-12-monthly-sweep.md` (not in repo). Idé 1 är **Approved** (se Approved nedan). Kvar som **Proposed**, inte beslutade av Christoffer: **#2** Golvklart och Förrådslista från Delat pass (Effort S) · **#3** Erfaren-varning + Lättare på delat pass (Effort S) · **B1** «Ny vecka» direkt på startsidan (Effort S).
+
 ### Stationer 17 nov 2026 (PO-genomgång) — visual stations for new leaders
 
 **Source:** PO-genomgång 2026-11-17, plus Christoffer 2026-11-20 (S3 was Approved as Slice 65, now Shipped; S9 Proposed), 2026-11-22 (Slice 66 Approved, now Shipped), 2026-11-23 (S6 Approved as Slice 67, now Shipped), 2026-11-25 (S9 Approved as Slice 68, now Shipped), 2026-11-28 (S4 Approved as Slice 69, now Shipped) and 2026-12-01 (Slice 70 and 71 Approved, now Shipped) and 2026-12-04 (S5 Approved as Slice 72, now Shipped). Numbered **S1–S9** so they do not collide with Scout outside sweep 2026-11 #1–#3 (already Shipped). Goal: new leaders should understand the stations visually and be able to set up the hall.
@@ -273,6 +277,17 @@ Full write-up under **Shipped**. Not re-listed here.
 #### 3. **A** — Ny vecka «ett steg svårare» — **Shipped → Slice 63** (PR #71, `937829c`)
 
 Full write-up under **Shipped**. Not re-listed here.
+
+### Scout outside sweep 2026-12 (similar apps + unmet demand) — idé 1 **Approved 2026-12-07** · pack Slice 73 (FÖRESLAGEN)
+
+#### 1. Överlämningskort «Till vikarien» på Delat pass (och utskrift) — Effort **S** — **Approved → Slice 73** (pack `slice-73/`, FÖRESLAGEN)
+
+**Approved 2026-12-07 19:07** (Christoffer, via PO): «Ja, godkänn idé 1 Till vikarien som nästa slice och merga PR #82».
+
+- **Nytta:** en vikarie ser hall, tid, antal stationer, redskap och Erfaren-stationer på några sekunder, plus en valfri rad från ordinarie ledare (befintliga `session.notes`, saknar UI i dag).
+- **Källa:** FITsociety, «A trainer is absent» (2026-11-03): «Use a 20-minute handover card»; stöd från Chalkie (sub plans) och Teaching Pak (PE sub plans). Citaten ur Scout-draften, inte verifierade live i den här PR:en.
+- **Lås-konflikt:** nej. Inga konton, ingen CAD, ingen ny skärm.
+- **Slice-form:** kort med auto-rader på Delat pass och i Skriv ut passet. Fältet «Till vikarien» i `Dela`-bladet skriver `session.notes` (max 200 tecken). Ingen SQL.
 
 ### Stationer 17 nov 2026 — S1–S3 **Shipped** as **Slices 64–65**; QM-fynd **Shipped** as **Slice 66**; S6 **Shipped** as **Slice 67**; S9 **Shipped** as **Slice 68**; S4 **Shipped** as **Slice 69**; Slice 70–71 **Shipped**; S5 **Shipped** as **Slice 72** (PR #81, `5f02ecc`)
 
