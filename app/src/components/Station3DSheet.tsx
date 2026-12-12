@@ -19,7 +19,7 @@ import { getEquipmentPiece } from '../data/equipmentPieces'
 import { useBodyScrollLock } from '../lib/bodyScrollLock'
 import { loadModel } from '../lib/station3d/loadModel'
 import { modelUrl } from '../lib/station3d/modelUrl'
-import { PILOT_GLB } from '../lib/station3d/pilot'
+import { hasModelGlb } from '../lib/station3d/pilot'
 import { layoutToPlacements } from '../lib/station3d/placement'
 import { PLACEHOLDER_COLOR, pieceSize } from '../lib/station3d/placeholders'
 import type { StationEquipmentSlot, StationLayout } from '../types'
@@ -103,7 +103,7 @@ export default function Station3DSheet({ slots, layout, ui: UI, v, onClose }: Pr
     }
 
     const placements = layoutToPlacements(layout, slots)
-    const pilotIds = [...new Set(placements.map((p) => p.pieceId).filter((id) => PILOT_GLB.includes(id)))]
+    const pilotIds = [...new Set(placements.map((p) => p.pieceId).filter((id) => hasModelGlb(id)))]
     void Promise.all(
       pilotIds.map((id) => loadModel(modelUrl(id, import.meta.env.BASE_URL, v)).then((m) => [id, m] as const)),
     ).then((loaded) => {

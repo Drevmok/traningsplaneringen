@@ -1,10 +1,13 @@
 import type { StationEquipmentSlot } from '../../types'
+import { isKnownPieceId } from '../../data/equipmentPieces'
 
-/** Slice 74 (D1) — redskap with a Modellmakarn .glb. Lives in the entry; the rest of station3d is in the lazy chunk. */
-export const PILOT_GLB: readonly string[] = ['eq-kilmatta', 'eq-madrass', 'eq-satsbrada', 'eq-plint']
+/** Slice 74/75 — every known redskap in EQUIPMENT_PIECES has a Modellmakarn .glb (Slice 75: all 15). Lives in the entry; the rest of station3d is in the lazy chunk. */
+export function hasModelGlb(pieceId: string): boolean {
+  return isKnownPieceId(pieceId)
+}
 
 export function hasPilotPiece(slots: readonly StationEquipmentSlot[]): boolean {
-  return slots.some((s) => s.count > 0 && PILOT_GLB.includes(s.pieceId))
+  return slots.some((s) => s.count > 0 && hasModelGlb(s.pieceId))
 }
 
 let gl: boolean | undefined
