@@ -1,0 +1,68 @@
+import assert from 'node:assert/strict'
+import { describe, it } from 'node:test'
+import type { StationLayout } from '../../types.ts'
+import { modelUrl } from './modelUrl.ts'
+import { hasPilotPiece, PILOT_GLB } from './pilot.ts'
+import { pieceSize } from './placeholders.ts'
+import { layoutToPlacements, ROW_GAP } from './placement.ts'
+
+const near = (a: number, b: number) => assert.ok(Math.abs(a - b) < 1e-9, `${a} ≉ ${b}`)
+
+describe('station3d (Slice 74)', () => {
+  it('(a) modelUrl with /traningsplaneringen/ and /', () => {
+    assert.equal(modelUrl('eq-plint', '/traningsplaneringen/', '74'), '/traningsplaneringen/models/eq-plint.glb?v=74')
+    assert.equal(modelUrl('eq-madrass', '/', '74'), '/models/eq-madrass.glb?v=74')
+  })
+
+  it('(b) hasPilotPiece: the four ids, only others, empty', () => {
+    assert.deepEqual([...PILOT_GLB], ['eq-kilmatta', 'eq-madrass', 'eq-satsbrada', 'eq-plint'])
+    for (const id of PILOT_GLB) assert.equal(hasPilotPiece([{ pieceId: id, count: 1 }]), true)
+    assert.equal(hasPilotPiece([{ pieceId: 'eq-trampett', count: 1 }, { pieceId: 'eq-landningsmatta', count: 2 }]), false)
+    assert.equal(hasPilotPiece([]), false)
+    assert.equal(hasPilotPiece([{ pieceId: 'eq-plint', count: 0 }]), false)
+  })
+
+  it('(c) no layout → one row along X, 0.3 m apart, centred on 0, defaultLayoutFrom order, no approach mats', () => {
+    const slots = [{ pieceId: 'eq-plint', count: 1 }, { pieceId: 'eq-satsbrada', count: 1 }]
+    const p = layoutToPlacements(undefined, slots)
+    assert.deepEqual(p.map((q) => q.pieceId), ['eq-satsbrada', 'eq-plint'])
+    const [a, b] = p
+    const la = pieceSize('eq-satsbrada')[2]
+    const lb = pieceSize('eq-plint')[2]
+    near(b.x - lb / 2 - (a.x + la / 2), ROW_GAP)
+    near(a.x - la / 2, -(b.x + lb / 2))
+    for (const q of p) {
+      assert.equal(q.y, 0)
+      assert.equal(q.z, 0)
+      near(q.rotY, Math.PI / 2)
+    }
+  })
+
+  it('(d) saved layout → x, z, y, rotY by the formulas', () => {
+    const slots = [{ pieceId: 'eq-kilmatta', count: 1 }, { pieceId: 'eq-plint', count: 1 }]
+    const layout: StationLayout = { v: 1, poses: [{ pieceId: 'eq-kilmatta', x: 0.25, z: 0.5, yaw: Math.PI / 2 }, { pieceId: 'eq-plint', x: 0.75, z: 0, yaw: 0, y: 0.25 }] }
+    const [k, pl] = layoutToPlacements(layout, slots)
+    near(k.x, -0.25 * 9.1)
+    near(k.z, -1.5)
+    near(k.y, 0)
+    near(k.rotY, 0)
+    near(pl.x, 0.25 * 9.1)
+    near(pl.y, 0.5)
+    near(pl.rotY, Math.PI / 2)
+  })
+
+  it('(e) duplicates give count instances (row and saved layout)', () => {
+    const slots = [{ pieceId: 'eq-madrass', count: 3 }]
+    assert.equal(layoutToPlacements(undefined, slots).length, 3)
+    const layout: StationLayout = { v: 1, poses: [0.2, 0.5, 0.8].map((x) => ({ pieceId: 'eq-madrass', x, z: 0.5, yaw: 0 })) }
+    assert.deepEqual(layoutToPlacements(layout, slots).map((p) => p.x.toFixed(2)), ['-2.73', '0.00', '2.73'])
+  })
+
+  it('(f) surface is ignored; a layout that does not match the list → the row', () => {
+    const slots = [{ pieceId: 'eq-plint', count: 1 }]
+    const poses = [{ pieceId: 'eq-plint', x: 0.5, z: 0.5, yaw: 0 }]
+    assert.deepEqual(layoutToPlacements({ v: 1, poses, surface: { w: 2, h: 2 } }, slots), layoutToPlacements({ v: 1, poses }, slots))
+    const wrong: StationLayout = { v: 1, poses: [{ pieceId: 'eq-madrass', x: 0.1, z: 0.1, yaw: 1 }] }
+    assert.deepEqual(layoutToPlacements(wrong, slots), layoutToPlacements(undefined, slots))
+  })
+})
