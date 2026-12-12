@@ -1,10 +1,10 @@
 # Slice 73 — beslut
 
-**Status:** **FÖRESLAGEN** (inte låst). Bas: main @ `a505c9c`. Gren: `slice-73-docs`. Detaljer i `README.md` och `HANDOFF.md`.
+**Status:** **LÅST** A1 B1 C1 D1 E1 F1. Bas: main @ `a505c9c`. Gren: `slice-73-docs`. Detaljer i `README.md` och `HANDOFF.md`.
 
-Docs förslag (★): **A1 B1 C1 D1 E1 F1**.
+Docs förslag (★): **A1 B1 C1 D1 E1 F1** — låst som föreslaget.
 
-| Fråga | Förslag |
+| Fråga | Låst |
 |---|---|
 | A Plats | **A1 ★**: fältet «Till vikarien» i `Dela`-bladet, ovanför Kopiera länk. Skriver `session.notes`. Passbyggarens huvud orört. |
 | B Auto-rader | **B1 ★**: Hall · Tid · Stationer · Redskap (som Förrådslista, bara sparade listor) · Erfaren ledare. Tomma rader döljs. |
@@ -13,6 +13,6 @@ Docs förslag (★): **A1 B1 C1 D1 E1 F1**.
 | E Text | **E1 ★**: rubrik «Till vikarien», etiketterna Hall, Tid, Stationer, Redskap, Erfaren ledare. Ingen ny knapp. |
 | F Bundle | **F1 ★**: `SLICE_NUMBER = '73'`. Inom +512 B gzip mot `a505c9c`. Uppskattning +0,35–0,70 kB. |
 
-Avvisat om ★ låses: A2, A3, B2, B3, C2, C3, D2, D3, E2, E3, F2, F3.
+Avvisat: A2, A3, B2, B3, C2, C3, D2, D3, E2, E3, F2, F3.
 
-**Lås:** inte låst. Väntar på Christoffers ordagranna svar, vidarebefordrat av Träningsplaneraren - PO.
+**Lås:** Christoffer 2026-12-07 19:14, vidarebefordrat av Träningsplaneraren - PO: «Ja, lås A1 B1 C1 D1 E1 F1».

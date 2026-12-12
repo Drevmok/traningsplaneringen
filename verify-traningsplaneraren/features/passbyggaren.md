@@ -40,3 +40,5 @@
 **Slice 56:** Lägg till i Teknik (Biblioteket eller «Lägg till station») kör `applyAllSuggestedStationEquipment` på hela passet → ingen saknar-rad för nya stationen; rensad `[]` och egen lista står kvar. Tillägg i andra block ändrar inga redskap. Starta från mall utan tillägg: saknar-raden syns som förut.
 
 **Slice 57 (egen övning):** «Ny egen övning» (Teknik) har «Ställ upp stationen» efter «Välj redskap» → skissbladet; layouten sparas lokalt med övningen, följer med vid «Skicka till banken» och i delning.
+
+**Slice 73 (Till vikarien):** Dela har fältet «Till vikarien» (textarea, max 200, skriver `session.notes`) ovanför Kopiera länk; Delat pass (under knapparna) och Skriv ut passet (efter rubrik + tid) visar kortet `.handover` med Hall, Tid, Stationer, Redskap (som Förrådslista), Erfaren ledare och anteckningen; inget kort utan Teknik och anteckning.

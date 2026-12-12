@@ -1,7 +1,7 @@
 # Slice 73 — Till vikarien (överlämningskort)
 
 **App:** Träningsplaneraren
-**Status:** **FÖRESLAGEN** (inte låst). Bas: main @ `a505c9c` (Slice 72 live, PR #81 + docs #82; footer «Slice 72»). Gren: `slice-73-docs`.
+**Status:** **LÅST** A1 B1 C1 D1 E1 F1 (Christoffer 2026-12-07 19:14). Bas: main @ `a505c9c` (Slice 72 live, PR #81 + docs #82; footer «Slice 72»). Gren: `slice-73-docs`.
 **Uppdrag:** Scout outside sweep 2026-12, idé 1 «Överlämningskort Till vikarien». Godkänd av Christoffer 2026-12-07 19:07, via PO: «Ja, godkänn idé 1 Till vikarien som nästa slice och merga PR #82». Inte idé 2, idé 3 eller B1 (de står kvar som Proposed).
 **Effort:** **S**. Ingen SQL. Ingen ny skärm, inga konton. Håll slicen smal.
 

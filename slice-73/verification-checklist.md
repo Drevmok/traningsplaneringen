@@ -1,6 +1,6 @@
-# Slice 73 — verifieringschecklista (FÖRESLAGEN: A1 B1 C1 D1 E1 F1)
+# Slice 73 — verifieringschecklista (LÅST: A1 B1 C1 D1 E1 F1)
 
-Föreslaget A1 B1 C1 D1 E1 F1 — uppdateras vid lås. Ingen SQL. **14 kontroller.** Bas main `a505c9c`.
+LÅST A1 B1 C1 D1 E1 F1 (Christoffer 2026-12-07 19:14). Ingen SQL. **14 kontroller.** Bas main `a505c9c`.
 
 | # | Kontroll | Förväntat |
 |---|---|---|

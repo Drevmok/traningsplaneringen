@@ -9,6 +9,7 @@ import { countSessionItems } from '../lib/hall'
 import { stationCards } from '../lib/stationCards'
 import type { Session } from '../types'
 import { HallCanvas } from './HallCanvas'
+import { HandoverCard } from './HandoverCard'
 import { PassPrint } from './PassPrint'
 import { ReplaceDraftConfirm } from './ReplaceDraftConfirm'
 import { enterPresentation } from '../lib/presentation'
@@ -77,6 +78,8 @@ export function SharePass({ session, onSave, onRun }: Props) {
           {UI.shareExit}
         </button>
       </div>
+
+      <HandoverCard session={session} />
 
       <section>
         <h2>{UI.sessionBuilder}</h2>

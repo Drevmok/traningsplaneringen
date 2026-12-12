@@ -34,6 +34,27 @@
   padding: 8px;
 }
 
+.handover {
+  margin: 0 0 16px;
+  padding: 10px 12px;
+  border: 1px solid #e7e5e4;
+  border-radius: 10px;
+  white-space: pre-line;
+}
+
+.handover h2 {
+  margin: 0 0 4px;
+  font-size: 1rem;
+}
+
+.handover p {
+  margin: 2px 0;
+}
+
+textarea.export-url {
+  font-size: 16px;
+}
+
 .share-banner {
   margin: 0 0 16px;
   padding: 10px 12px;
