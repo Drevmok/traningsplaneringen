@@ -269,9 +269,11 @@ await attempt('Dela', async () => {
   const kids = await p.evaluate(() => { const e = document.querySelector('.export-sheet'); const cs = getComputedStyle(e); return { pb: cs.paddingBottom, last: Math.round([...e.children].at(-1).getBoundingClientRect().bottom), text: e.innerText } })
   const btns = (await sheet(p).locator('button:visible').allInnerTexts()).map((t) => t.trim())
   const close = await rect(p, '.export-sheet .modal-close')
-  const passVisible = await p.evaluate(() => { const e = document.querySelector('.export-sheet').getBoundingClientRect(); return e.top > 300 })
+  // Slice 73 A1 (Christoffer 2026-12-12: «behåll A1 och godkänn 673 px»): med fältet «Till vikarien» är bladet 673 px och börjar vid 171,
+  // så regeln ≤ 480 px / top ≥ 364 / top > 300 ersätts. «Passet syns ovanför» = Passbyggarens huvud (.builder-top) syns helt ovanför bladet.
+  const passVisible = await p.evaluate(() => { const e = document.querySelector('.export-sheet').getBoundingClientRect(); const h = document.querySelector('.builder-top')?.getBoundingClientRect(); return !!h && h.top >= 0 && h.bottom <= e.top })
   await shot(p, '15_dela_compact')
-  check('AC19', 'Dela: bottom sheet (bottom 844), content height ≤ 480 px, pass visible above; contents as Slice 44', s.bottom === 844 && s.h <= 480 && s.top >= 364 && passVisible && JSON.stringify(btns) === JSON.stringify(['×', 'Kopiera länk', 'Skriv ut passet']) && kids.text.includes('Skicka länken till en annan tränare.') && kids.text.includes('Hela passet på papper:') && (await sheet(p).locator('h2').innerText()) === 'Dela', `${JSON.stringify(s)} pb=${kids.pb} lastChild=${kids.last}`)
+  check('AC19', 'Dela: bottom sheet (bottom 844), content height ≤ 673 px (Slice 73 A1 replaces ≤ 480 px), builder head visible above; contents as Slice 44 + «Till vikarien»', s.bottom === 844 && s.h <= 673 && s.top >= 171 && passVisible && JSON.stringify(btns) === JSON.stringify(['×', 'Kopiera länk', 'Skriv ut passet']) && kids.text.includes('Skicka länken till en annan tränare.') && kids.text.includes('Hela passet på papper:') && (await sheet(p).locator('h2').innerText()) === 'Dela', `${JSON.stringify(s)} pb=${kids.pb} lastChild=${kids.last}`)
   await sheet(p).getByRole('button', { name: 'Kopiera länk' }).click(); await p.waitForTimeout(250)
   const lab = await sheet(p).locator('.btn-primary').innerText(); await p.waitForTimeout(3200); const lab2 = await sheet(p).locator('.btn-primary').innerText()
   await sheet(p).getByRole('button', { name: 'Skriv ut passet' }).click(); await p.waitForTimeout(500)
@@ -330,7 +332,9 @@ await attempt('AC15/21', async () => {
   const ds = await rect(D, '.export-sheet'); await shot(D, '20_desktop_dela')
   const M = await page({ vp: { width: 1280, height: 800 } }); await mall(M, MAIN); await menu(M, 'Dela'); await M.locator('.export-sheet').waitFor(); await M.waitForTimeout(300)
   const ms = await rect(M, '.export-sheet')
-  check('AC21-desktop', 'desktop 1280×800: Dela is the centred dialog, same box as main', JSON.stringify(ds) === JSON.stringify(ms), `branch=${JSON.stringify(ds)} main=${JSON.stringify(ms)}`)
+  // Slice 73 A1: desktop-bladet är 611 px högt och centrerat (94–706), inte längre samma ruta som main (424 px). Godkänt av Christoffer 2026-12-12.
+  const centred = !!ds && ds.h <= 611 && ds.w === ms.w && ds.left === ms.left && Math.abs((ds.top + ds.bottom) / 2 - 400) <= 1
+  check('AC21-desktop', 'desktop 1280×800: Dela is the centred dialog, height ≤ 611 px (Slice 73 A1), same width and left as main', centred, `branch=${JSON.stringify(ds)} main=${JSON.stringify(ms)}`)
   await D.locator('.export-sheet .modal-close').click(); await hall(D); await shot(D, '21_desktop_hall')
   const dsel = await D.locator('select').count()
   await D.goto(BR); await D.getByRole('button', { name: 'Rensa passet' }).click(); await D.waitForTimeout(200)

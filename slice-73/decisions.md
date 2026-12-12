@@ -16,3 +16,5 @@ Docs förslag (★): **A1 B1 C1 D1 E1 F1** — låst som föreslaget.
 Avvisat: A2, A3, B2, B3, C2, C3, D2, D3, E2, E3, F2, F3.
 
 **Lås:** Christoffer 2026-12-07 19:14, vidarebefordrat av Träningsplaneraren - PO: «Ja, lås A1 B1 C1 D1 E1 F1».
+
+**Uppföljning 2026-12-12 (Christoffer 18:09, via PO):** «Ja, behåll A1 och godkänn 673 px, låt Bob uppdatera de 4 gamla testerna i PR #84 innan Quality Master granskar». A1 behålls; Dela-bladet får vara 673 px i 390×844 (ersätter Slice 45:s ≤ 480 px) och 611 px centrerat på desktop. De gamla kontrollerna `slice-44` AC2/AC3 och `slice-45` AC19/AC21-desktop är uppdaterade efter A1.
