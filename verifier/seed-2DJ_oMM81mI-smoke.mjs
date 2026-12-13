@@ -113,7 +113,10 @@ for (const s of SEEDS) {
         (await page.locator('iframe, video').count()) === 0)
     const meta = (await d.locator('.detail-meta').textContent()).replace(/\s+/g, ' ').trim()
     check(`D${s.n}d`, `#${s.n} Teknik · 6 min`, meta === 'Teknik · 6 min', meta)
-    if (s.sketch) {
+    if (s.sketch && (await d.locator('.view3d-inline').count()) === 1) {
+      // Slice 76-fix (M1): the bank detail shows the embedded 3D box instead of the sketch (A1/B1); without WebGL the sketch stays.
+      check(`D${s.n}e`, `#${s.n} S76: inline 3D instead of sketch`, (await d.locator('svg.station-sketch').count()) === 0)
+    } else if (s.sketch) {
       const kinds = await sketchKinds(d)
       check(`D${s.n}e`, `#${s.n} sketch draws ${s.sketch}`, kinds === s.sketch, kinds)
       await d.locator('svg.station-sketch').scrollIntoViewIfNeeded()

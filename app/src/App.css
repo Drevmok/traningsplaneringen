@@ -3250,3 +3250,11 @@
 .view3d-inline-actions button {
   min-height: 44px;
 }
+
+/* Slice 76-fix (M2) — desktop: a modal taller than the window scrolls, so the bottom buttons (e.g. «Redigera redskap») stay reachable. Mobile ≤ 768 px and max-height 500 px keep their own rules. */
+@media (min-width: 769px) and (min-height: 501px) {
+  .modal {
+    max-height: calc(100svh - 32px);
+    overflow: auto;
+  }
+}
