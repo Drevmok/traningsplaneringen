@@ -2,22 +2,28 @@ import assert from 'node:assert/strict'
 import { describe, it } from 'node:test'
 import type { StationLayout } from '../../types.ts'
 import { modelUrl } from './modelUrl.ts'
-import { hasPilotPiece, PILOT_GLB } from './pilot.ts'
+import { EQUIPMENT_PIECES } from '../../data/equipmentPieces.ts'
+import { hasModelGlb, hasPilotPiece } from './pilot.ts'
 import { pieceSize } from './placeholders.ts'
 import { layoutToPlacements, ROW_GAP } from './placement.ts'
 
 const near = (a: number, b: number) => assert.ok(Math.abs(a - b) < 1e-9, `${a} ≉ ${b}`)
 
-describe('station3d (Slice 74)', () => {
+describe('station3d (Slice 75)', () => {
   it('(a) modelUrl with /traningsplaneringen/ and /', () => {
-    assert.equal(modelUrl('eq-plint', '/traningsplaneringen/', '74'), '/traningsplaneringen/models/eq-plint.glb?v=74')
-    assert.equal(modelUrl('eq-madrass', '/', '74'), '/models/eq-madrass.glb?v=74')
+    assert.equal(modelUrl('eq-plint', '/traningsplaneringen/', '75'), '/traningsplaneringen/models/eq-plint.glb?v=75')
+    assert.equal(modelUrl('eq-madrass', '/', '75'), '/models/eq-madrass.glb?v=75')
   })
 
-  it('(b) hasPilotPiece: the four ids, only others, empty', () => {
-    assert.deepEqual([...PILOT_GLB], ['eq-kilmatta', 'eq-madrass', 'eq-satsbrada', 'eq-plint'])
-    for (const id of PILOT_GLB) assert.equal(hasPilotPiece([{ pieceId: id, count: 1 }]), true)
-    assert.equal(hasPilotPiece([{ pieceId: 'eq-trampett', count: 1 }, { pieceId: 'eq-landningsmatta', count: 2 }]), false)
+  it('(b) Slice 75: all 15 known redskap have a .glb; unknown ids do not; count 0 or empty → no button', () => {
+    assert.equal(EQUIPMENT_PIECES.length, 15)
+    for (const { id } of EQUIPMENT_PIECES) {
+      assert.equal(hasModelGlb(id), true, id)
+      assert.equal(hasPilotPiece([{ pieceId: id, count: 1 }]), true, id)
+    }
+    assert.equal(hasModelGlb('eq-okand'), false)
+    assert.equal(hasPilotPiece([{ pieceId: 'eq-trampett', count: 1 }, { pieceId: 'eq-landningsmatta', count: 2 }]), true)
+    assert.equal(hasPilotPiece([{ pieceId: 'eq-okand', count: 1 }]), false)
     assert.equal(hasPilotPiece([]), false)
     assert.equal(hasPilotPiece([{ pieceId: 'eq-plint', count: 0 }]), false)
   })
