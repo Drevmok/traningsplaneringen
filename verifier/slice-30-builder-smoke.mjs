@@ -155,7 +155,7 @@ await attempt('2', 'Detail Formhopp', async () => {
     (await d.locator('h2 .review-badge').textContent()) === 'Behöver granskas' &&
       (await d.getByText('Importerad övning. Läs igenom den och ändra så att den passar er hall.').isVisible()) &&
       (await d.getByRole('button', { name: /Markera .* som granskad/ }).isVisible()))
-  check('32a', 'Sketch drawn for trampett → skumblock → landningsmatta', (await d.locator('.station-sketch').count()) === 1)
+  check('32a', 'Sketch drawn for trampett → skumblock → landningsmatta', (await d.locator('.station-sketch, .view3d-inline').count()) === 1) // Slice 76-fix (M1): bank detail shows the embedded 3D box instead of the sketch
   await d.locator('.source-line').scrollIntoViewIfNeeded()
   check('4a', 'No iframe/video/img for source in DOM', (await page.locator('iframe, video').count()) === 0 && (await d.locator('img').count()) === 0)
   await shot(page, 'detail_formhopp')
