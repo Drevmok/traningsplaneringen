@@ -1,4 +1,4 @@
-import { useState, type ComponentType, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
 import {
   BLOCK_LABELS,
@@ -20,7 +20,7 @@ import { CoachTipStrip } from './CoachTipStrip'
 import { VisualIcon } from '../icons'
 import { EquipmentIcon } from './equipmentMark'
 import { StationSketch } from './StationSketch'
-import { hasPilotPiece, webglAvailable } from '../lib/station3d/pilot'
+import { hasPilotPiece, showInline3d, webglAvailable } from '../lib/station3d/pilot'
 import { layoutForStation } from '../data/stationLayout'
 import { floorTip, validateActivityTip } from '../data/activityTips'
 import { getActivityById } from '../data/seedActivities'
@@ -76,8 +76,11 @@ export function ActivityDetail({
 }: Props) {
   const [editingDuration, setEditingDuration] = useState(false)
   const [duration, setDuration] = useState(activity.durationMinutesDefault)
-  /** Slice 74 (A1/E1): button not in Golvklart (floor); null = closed; the sheet component arrives with the lazy chunk; false = the chunk failed. */
-  const [view3d, setView3d] = useState<null | { Sheet?: ComponentType<{ slots: StationEquipmentSlot[]; layout: ReturnType<typeof layoutForStation>; ui: typeof UI; v: string; onClose: () => void }> | false }>(null)
+  /** Slice 76 (A1/E1): the 3D box replaces the sketch (not in Golvklart). mod: null = chunk loading, false = chunk failed. At most one WebGL context: the box unmounts while `full` is open. */
+  const [mod, setMod] = useState<typeof import('./Station3DSheet') | null | false>(null)
+  const [full, setFull] = useState(false)
+  const [inlineFailed, setInlineFailed] = useState(false)
+  const resetRef = useRef<() => void>(() => {})
 
   useBodyScrollLock(true)
 
@@ -109,6 +112,18 @@ export function ActivityDetail({
     stationEquipment !== undefined
       ? stationEquipment
       : activity.defaultStationEquipment ?? []
+  const show3d = showInline3d(floor, sketchSlots, !floor && hasPilotPiece(sketchSlots) && webglAvailable())
+  useEffect(() => {
+    if (!show3d) return
+    let on = true
+    import('./Station3DSheet').then(
+      (m) => on && setMod(m),
+      () => on && setMod(false),
+    )
+    return () => {
+      on = false
+    }
+  }, [show3d])
 
   return (
     <div
@@ -148,21 +163,28 @@ export function ActivityDetail({
           {BLOCK_LABELS[activity.blockType]} · {activity.durationMinutesDefault}{' '}
           min
         </p>
-        {sketchSlots.length > 0 && <StationSketch slots={sketchSlots} layout={layoutForStation(activity, stationEquipment)} />}
-        {!floor && hasPilotPiece(sketchSlots) && webglAvailable() && (
-          <button
-            type="button"
-            className="btn-secondary"
-            onClick={() => {
-              setView3d({})
-              import('./Station3DSheet').then(
-                (m) => setView3d((v) => v && { Sheet: m.default }),
-                () => setView3d((v) => v && { Sheet: false }),
-              )
-            }}
-          >
-            {UI.view3dOpen}
-          </button>
+        {show3d && mod !== false && !inlineFailed ? (
+          <>
+            {mod && !full ? (
+              <mod.InlineStation3D slots={sketchSlots} layout={layoutForStation(activity, stationEquipment)} ui={UI} v={SLICE_NUMBER} resetRef={resetRef} onFailed={() => setInlineFailed(true)} />
+            ) : (
+              <div className="view3d-inline">{!mod && <p className="view3d-inline-status" role="status">{UI.view3dLoading}</p>}</div>
+            )}
+            <div className="view3d-inline-actions">
+              <button type="button" className="btn-secondary" disabled={!mod || full} onClick={() => setFull(true)}>
+                {UI.view3dFullscreen}
+              </button>
+              <button type="button" className="btn-secondary" disabled={full} onClick={() => resetRef.current()}>
+                {UI.view3dReset}
+              </button>
+            </div>
+            <p className="muted">{UI.view3dHintInline}</p>
+          </>
+        ) : (
+          <>
+            {sketchSlots.length > 0 && <StationSketch slots={sketchSlots} layout={layoutForStation(activity, stationEquipment)} />}
+            {show3d && <p className="muted" role="status">{UI.view3dFailed}</p>}
+          </>
         )}
 
         {needsReview && onMarkReviewed && (
@@ -364,20 +386,9 @@ export function ActivityDetail({
           )
         )}
       </div>
-      {view3d &&
+      {full && mod &&
         createPortal(
-          view3d.Sheet ? (
-            <view3d.Sheet slots={sketchSlots} layout={layoutForStation(activity, stationEquipment)} ui={UI} v={SLICE_NUMBER} onClose={() => setView3d(null)} />
-          ) : (
-            <div className="modal-backdrop station-compose-backdrop station-layout-backdrop" role="dialog" aria-modal="true" aria-label={UI.view3dTitle}>
-              <div className="modal station-compose-sheet">
-                <p role="status">{view3d.Sheet === false ? UI.view3dFailed : UI.view3dLoading}</p>
-                <button type="button" className="btn-primary" onClick={() => setView3d(null)}>
-                  {UI.view3dClose}
-                </button>
-              </div>
-            </div>
-          ),
+          <mod.default slots={sketchSlots} layout={layoutForStation(activity, stationEquipment)} ui={UI} v={SLICE_NUMBER} onClose={() => setFull(false)} />,
           document.body,
         )}
     </div>

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type MutableRefObject } from 'react'
 import {
   BoxGeometry,
   Color,
@@ -24,42 +24,43 @@ import { layoutToPlacements } from '../lib/station3d/placement'
 import { PLACEHOLDER_COLOR, pieceSize } from '../lib/station3d/placeholders'
 import type { StationEquipmentSlot, StationLayout } from '../types'
 
-interface Props {
+type Phase = 'loading' | 'ready' | 'failed'
+type Variant = 'inline' | 'full'
+
+interface ViewerProps {
   slots: readonly StationEquipmentSlot[]
   layout: StationLayout | undefined
-  /** Texts and SLICE_NUMBER come in as props: a static blockMeta import here makes Rolldown split a shared chunk out of the entry. */
-  ui: typeof UI
   v: string
-  onClose: () => void
+  variant: Variant
+  resetRef: MutableRefObject<() => void>
+  hidden: boolean
+  className: string
+  ariaLabel: string
+  onReady: (boxes: string[]) => void
+  onFailed: () => void
 }
 
-type Phase = 'loading' | 'ready' | 'failed'
-
-/** Slice 74 (C1/E1) — lazy chunk: 3D view of one station. Rotate/zoom only, renders on change, disposes on close. */
-export default function Station3DSheet({ slots, layout, ui: UI, v, onClose }: Props) {
-  useBodyScrollLock(true)
+/**
+ * Slice 74/76 — the scene, shared by the embedded box (`inline`: yaw only, fixed tilt, no zoom, touch-action pan-y)
+ * and the sheet (`full`: free tilt and zoom). One WebGL context per mount; the cleanup releases it (E1).
+ */
+function StationViewer({ slots, layout, v, variant, resetRef, hidden, className, ariaLabel, onReady, onFailed }: ViewerProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
-  const resetRef = useRef<() => void>(() => {})
-  const [phase, setPhase] = useState<Phase>('loading')
-  const [boxes, setBoxes] = useState<string[]>([])
-
+  const cb = useRef({ onReady, onFailed })
   useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose()
-    }
-    window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
-  }, [onClose])
+    cb.current = { onReady, onFailed }
+  })
 
   useEffect(() => {
     const canvas = canvasRef.current
     if (!canvas) return
+    const inline = variant === 'inline'
     let alive = true
     let renderer: WebGLRenderer
     try {
       renderer = new WebGLRenderer({ canvas, antialias: true })
     } catch {
-      setPhase('failed')
+      cb.current.onFailed()
       return
     }
     const owned: (BufferGeometry | Material)[] = []
@@ -72,7 +73,15 @@ export default function Station3DSheet({ slots, layout, ui: UI, v, onClose }: Pr
     const camera = new PerspectiveCamera(40, 1, 0.05, 200)
     const controls = new OrbitControls(camera, canvas)
     controls.enablePan = false
-    controls.maxPolarAngle = Math.PI / 2 - 0.05
+    const el = (35 * Math.PI) / 180
+    if (inline) {
+      // The constructor sets inline touch-action: none, which beats any CSS: sideways swipes rotate, vertical ones scroll the sheet.
+      canvas.style.touchAction = 'pan-y'
+      controls.enableZoom = false
+      controls.minPolarAngle = controls.maxPolarAngle = Math.PI / 2 - el
+    } else {
+      controls.maxPolarAngle = Math.PI / 2 - 0.05
+    }
     const render = () => renderer.render(scene, camera)
     controls.addEventListener('change', render)
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2))
@@ -90,7 +99,7 @@ export default function Station3DSheet({ slots, layout, ui: UI, v, onClose }: Pr
     ro.observe(canvas)
     const lost = (e: Event) => {
       e.preventDefault()
-      if (alive) setPhase('failed')
+      if (alive) cb.current.onFailed()
     }
     canvas.addEventListener('webglcontextlost', lost)
 
@@ -110,7 +119,7 @@ export default function Station3DSheet({ slots, layout, ui: UI, v, onClose }: Pr
       if (!alive) return
       const models = new Map<string, Object3D | null>(loaded)
       if (pilotIds.length > 0 && pilotIds.every((id) => !models.get(id))) {
-        setPhase('failed')
+        cb.current.onFailed()
         return
       }
       const asBox = new Set<string>()
@@ -142,7 +151,6 @@ export default function Station3DSheet({ slots, layout, ui: UI, v, onClose }: Pr
       const aspect = canvas.clientWidth / canvas.clientHeight || 1
       const half = Math.min(Math.PI / 9, Math.atan(Math.tan(Math.PI / 9) * aspect))
       const dist = (0.5 * Math.hypot(maxX - minX, maxZ - minZ, maxY)) / Math.sin(half) + 0.3
-      const el = (35 * Math.PI) / 180
       const az = (20 * Math.PI) / 180
       controls.target.set((minX + maxX) / 2, maxY / 3, (minZ + maxZ) / 2)
       camera.position.set(
@@ -150,19 +158,18 @@ export default function Station3DSheet({ slots, layout, ui: UI, v, onClose }: Pr
         controls.target.y + dist * Math.sin(el),
         controls.target.z + dist * Math.cos(el) * Math.cos(az),
       )
-      controls.minDistance = dist * 0.35
-      controls.maxDistance = dist * 2.5
+      if (!inline) {
+        controls.minDistance = dist * 0.35
+        controls.maxDistance = dist * 2.5
+      }
       controls.update()
       controls.saveState()
       resetRef.current = () => {
         controls.reset()
         render()
       }
-      setBoxes(
-        [...asBox].map((id) => getEquipmentPiece(id)?.labelSv ?? id),
-      )
-      setPhase('ready')
       resize()
+      cb.current.onReady([...asBox].map((id) => getEquipmentPiece(id)?.labelSv ?? id))
     })
 
     return () => {
@@ -173,9 +180,70 @@ export default function Station3DSheet({ slots, layout, ui: UI, v, onClose }: Pr
       controls.dispose()
       for (const o of owned) o.dispose()
       renderer.dispose()
-      renderer.forceContextLoss()
+      if (!renderer.getContext().isContextLost()) renderer.forceContextLoss()
     }
-  }, [slots, layout, v])
+  }, [slots, layout, v, variant, resetRef])
+
+  return <canvas ref={canvasRef} className={className} hidden={hidden} aria-label={ariaLabel} role="img" />
+}
+
+interface SheetProps {
+  slots: readonly StationEquipmentSlot[]
+  layout: StationLayout | undefined
+  /** Texts and SLICE_NUMBER come in as props: a static blockMeta import here makes Rolldown split a shared chunk out of the entry. */
+  ui: typeof UI
+  v: string
+  onClose: () => void
+}
+
+interface InlineProps extends Omit<SheetProps, 'onClose'> {
+  resetRef: MutableRefObject<() => void>
+  onFailed: () => void
+}
+
+/** Slice 76 (A1/C1) — the embedded box in ActivityDetail: rotate sideways only, the sheet scrolls vertically. */
+export function InlineStation3D({ slots, layout, ui: UI, v, resetRef, onFailed }: InlineProps) {
+  const [phase, setPhase] = useState<Phase>('loading')
+  const [boxes, setBoxes] = useState<string[]>([])
+  return (
+    <>
+      <div className="view3d-inline">
+        <StationViewer
+          slots={slots}
+          layout={layout}
+          v={v}
+          variant="inline"
+          resetRef={resetRef}
+          hidden={false}
+          className="view3d-inline-canvas"
+          ariaLabel={UI.view3dCanvasAria}
+          onReady={(b) => {
+            setBoxes(b)
+            setPhase('ready')
+          }}
+          onFailed={onFailed}
+        />
+        {phase === 'loading' && <p className="view3d-inline-status" role="status">{UI.view3dLoading}</p>}
+      </div>
+      {boxes.length > 0 && <p className="muted">{UI.view3dBoxes.replace('{lista}', boxes.join(', '))}</p>}
+    </>
+  )
+}
+
+/** Slice 74 (C1/E1) — lazy chunk: the fullscreen sheet. Rotate/zoom, renders on change, disposes on close. */
+export default function Station3DSheet({ slots, layout, ui: UI, v, onClose }: SheetProps) {
+  useBodyScrollLock(true)
+  const resetRef = useRef<() => void>(() => {})
+  const [phase, setPhase] = useState<Phase>('loading')
+  const [boxes, setBoxes] = useState<string[]>([])
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose()
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [onClose])
 
   return (
     <div
@@ -190,7 +258,21 @@ export default function Station3DSheet({ slots, layout, ui: UI, v, onClose }: Pr
           {phase === 'failed' ? UI.view3dFailed : phase === 'loading' ? UI.view3dLoading : UI.view3dHint}
         </p>
         {/* The canvas stays mounted on failure so the renderer is disposed with the sheet. */}
-        <canvas ref={canvasRef} className="view3d-canvas" hidden={phase === 'failed'} aria-label={UI.view3dCanvasAria} role="img" />
+        <StationViewer
+          slots={slots}
+          layout={layout}
+          v={v}
+          variant="full"
+          resetRef={resetRef}
+          hidden={phase === 'failed'}
+          className="view3d-canvas"
+          ariaLabel={UI.view3dCanvasAria}
+          onReady={(b) => {
+            setBoxes(b)
+            setPhase('ready')
+          }}
+          onFailed={() => setPhase('failed')}
+        />
         {phase === 'ready' && boxes.length > 0 && <p className="muted">{UI.view3dBoxes.replace('{lista}', boxes.join(', '))}</p>}
         <div className="modal-actions station-layout-actions">
           {phase === 'ready' && (

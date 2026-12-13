@@ -10,6 +10,11 @@ export function hasPilotPiece(slots: readonly StationEquipmentSlot[]): boolean {
   return slots.some((s) => s.count > 0 && hasModelGlb(s.pieceId))
 }
 
+/** Slice 76 (A1/B1): the embedded 3D box replaces the sketch except in Golvklart, with a known redskap and WebGL. */
+export function showInline3d(floor: boolean, slots: readonly StationEquipmentSlot[], webgl: boolean): boolean {
+  return !floor && webgl && hasPilotPiece(slots)
+}
+
 let gl: boolean | undefined
 
 /** E1: one test context, memoised, released at once. */

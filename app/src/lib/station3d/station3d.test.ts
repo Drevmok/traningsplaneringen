@@ -3,19 +3,19 @@ import { describe, it } from 'node:test'
 import type { StationLayout } from '../../types.ts'
 import { modelUrl } from './modelUrl.ts'
 import { EQUIPMENT_PIECES } from '../../data/equipmentPieces.ts'
-import { hasModelGlb, hasPilotPiece } from './pilot.ts'
+import { hasModelGlb, hasPilotPiece, showInline3d } from './pilot.ts'
 import { pieceSize } from './placeholders.ts'
 import { layoutToPlacements, ROW_GAP } from './placement.ts'
 
 const near = (a: number, b: number) => assert.ok(Math.abs(a - b) < 1e-9, `${a} ≉ ${b}`)
 
-describe('station3d (Slice 75)', () => {
+describe('station3d (Slice 76)', () => {
   it('(a) modelUrl with /traningsplaneringen/ and /', () => {
-    assert.equal(modelUrl('eq-plint', '/traningsplaneringen/', '75'), '/traningsplaneringen/models/eq-plint.glb?v=75')
-    assert.equal(modelUrl('eq-madrass', '/', '75'), '/models/eq-madrass.glb?v=75')
+    assert.equal(modelUrl('eq-plint', '/traningsplaneringen/', '76'), '/traningsplaneringen/models/eq-plint.glb?v=76')
+    assert.equal(modelUrl('eq-madrass', '/', '76'), '/models/eq-madrass.glb?v=76')
   })
 
-  it('(b) Slice 75: all 15 known redskap have a .glb; unknown ids do not; count 0 or empty → no button', () => {
+  it('(b) Slice 76: all 15 known redskap have a .glb; unknown ids do not; count 0 or empty → no button', () => {
     assert.equal(EQUIPMENT_PIECES.length, 15)
     for (const { id } of EQUIPMENT_PIECES) {
       assert.equal(hasModelGlb(id), true, id)
@@ -26,6 +26,17 @@ describe('station3d (Slice 75)', () => {
     assert.equal(hasPilotPiece([{ pieceId: 'eq-okand', count: 1 }]), false)
     assert.equal(hasPilotPiece([]), false)
     assert.equal(hasPilotPiece([{ pieceId: 'eq-plint', count: 0 }]), false)
+  })
+
+  it('(g) Slice 76: showInline3d — floor, no WebGL, empty/count 0, unknown id → false; a known redskap → true', () => {
+    const one = [{ pieceId: 'eq-bom', count: 1 }]
+    assert.equal(showInline3d(false, one, true), true)
+    assert.equal(showInline3d(true, one, true), false)
+    assert.equal(showInline3d(false, one, false), false)
+    assert.equal(showInline3d(false, [], true), false)
+    assert.equal(showInline3d(false, [{ pieceId: 'eq-bom', count: 0 }], true), false)
+    assert.equal(showInline3d(false, [{ pieceId: 'eq-okand', count: 1 }], true), false)
+    assert.equal(showInline3d(false, [{ pieceId: 'eq-okand', count: 1 }, { pieceId: 'eq-kon', count: 2 }], true), true)
   })
 
   it('(c) no layout → one row along X, 0.3 m apart, centred on 0, defaultLayoutFrom order, no approach mats', () => {
