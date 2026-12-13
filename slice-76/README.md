@@ -1,8 +1,8 @@
 # Slice 76 — Inbäddad 3D-vy i stationsdetaljen
 
 **App:** Träningsplaneraren
-**Status:** **FÖRESLAGEN** (väntar på Christoffers lås av A–F, se `decisions.md`). Bas: main @ `0716cd4` (Slice 75, PR #87, live 2026-12-13, footer «Slice 75»). Gren: `slice-76-docs`.
-**Uppdrag:** Begärd via PO 2026-12-13 (kort 10:17): visa 3D direkt när man öppnar en station i `ActivityDetail`, i stället för 2,5D-skissen. **Inget ordagrant citat från Christoffer följde med kortet**, så inget godkännande är registrerat. Slice 74-godkännandet (2026-12-12 21:50, storleksundantag för 3D-delen) täcker inte den här slicen. Ingen ny storlekspost behövs: ingången ska ändå hålla +512 B.
+**Status:** **LÅST** A1 B1 C1 D1 E1 F1 (PO:s byggkort 2026-12-13, Christoffers godkännande 11:09, se `decisions.md`). Bas: main @ `0716cd4` (Slice 75, PR #87, live 2026-12-13, footer «Slice 75»). Gren: `slice-76-docs`.
+**Uppdrag:** Begärd via PO 2026-12-13 (kort 10:17): visa 3D direkt när man öppnar en station i `ActivityDetail`, i stället för 2,5D-skissen. Christoffer godkände och låste A1 B1 C1 D1 E1 F1 2026-12-13 11:09 (via PO:s byggkort, se `decisions.md`). Slice 74-godkännandet (2026-12-12 21:50, storleksundantag för 3D-delen) täcker inte den här slicen. Ingen ny storlekspost behövs: ingången ska ändå hålla +512 B.
 **Effort:** **M**. Ingen ny beroende, inga nya `.glb`, ingen SQL. Större slice: kräver Christoffers lås i Docs-chatten (PROJECT.md).
 
 ## Varför
@@ -75,7 +75,7 @@ De riktiga valen för Christoffer är **A**, **B** och **C**. D, E och F är tek
 
 ## Avvikelser mot kortet och repot
 
-1. Kortet hade inget ordagrant citat från Christoffer. Backlogposten säger «begärd via PO», inte «godkänd».
+1. Kortet av 10:17 hade inget ordagrant citat; godkännandet och låset kom 11:09 via PO:s byggkort (återgivet i sak, inte ordagrant).
 2. `slice-75/` och `SLICE75-SHIPPED.md` finns inte på main. Slice 75 hade inget docs-pack. Rörs inte här.
 3. `slice-74/` säger **LÅST** men inte SHIPPED, och `slice-73/` likaså. Rörs inte här.
 4. Tak 220 KB gzip för 3D-chunken är oförändrat från Slice 74. Nuvarande 157 843 B ger ≈62 KB marginal.

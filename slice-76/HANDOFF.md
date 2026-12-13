@@ -1,6 +1,6 @@
-# Slice 76 — HANDOFF till Builder (FÖRESLAGEN)
+# Slice 76 — HANDOFF till Builder (LÅST)
 
-**Status:** **FÖRESLAGEN**. Bygg inte före Christoffers lås av A–F, vidarebefordrat av PO. Det som står nedan förutsätter ★ (A1 B1 C1 D1 E1 F1). Bas main @ `0716cd4`, docs-gren `slice-76-docs`. **Ingen merge utan Christoffers OK.**
+**Status:** **LÅST** A1 B1 C1 D1 E1 F1 (PO:s byggkort 2026-12-13, Christoffers godkännande 11:09). Bas main @ `0716cd4`, docs-gren `slice-76-docs`. **Ingen merge utan Christoffers OK.**
 **SQL:** ingen. **Nya beroenden:** inga. **Nya `.glb`:** inga (alla 15 finns).
 **Egen worktree från `0716cd4`.** Huvudklonen `/workspace/gymnastics-planner` lämnas som den är.
 

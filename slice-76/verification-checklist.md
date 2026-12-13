@@ -1,6 +1,6 @@
-# Slice 76 — verifieringschecklista (FÖRESLAGEN)
+# Slice 76 — verifieringschecklista (LÅST)
 
-Status **FÖRESLAGEN**: kontrollerna gäller ★ (A1 B1 C1 D1 E1 F1) och ändras om Christoffer låser annat. Ingen SQL. **22 kontroller.** Bas main `0716cd4`. Körs i 390×844 och 844×390 (och 1280×800 där det står).
+Status **LÅST** A1 B1 C1 D1 E1 F1: kontrollerna gäller de låsta valen. Ingen SQL. **22 kontroller.** Bas main `0716cd4`. Körs i 390×844 och 844×390 (och 1280×800 där det står).
 
 | # | Kontroll | Förväntat |
 |---|---|---|

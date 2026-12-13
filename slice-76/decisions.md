@@ -1,8 +1,8 @@
 # Slice 76 — beslut
 
-**Status:** **FÖRESLAGEN** (★ = Docs förslag, inget lås). Bas: main @ `0716cd4`. Gren: `slice-76-docs`. Detaljer i `README.md` och `HANDOFF.md`.
+**Status:** **LÅST** A1 B1 C1 D1 E1 F1 (PO:s byggkort 2026-12-13, Christoffers godkännande 11:09). Bas: main @ `0716cd4`. Gren: `slice-76-docs`. Detaljer i `README.md` och `HANDOFF.md`.
 
-Begärd via PO 2026-12-13, **utan** ordagrant citat från Christoffer. Det här är inte ett godkännande och inte ett A–F-lås.
+Begärd via PO 2026-12-13. Låst 2026-12-13 11:09, se «Lås» nedan.
 
 **De riktiga valen:** A, B, C. D, E och F: ta ★ om inget talar emot.
 
@@ -46,4 +46,4 @@ Avvisas om ★ låses: A2, A3, B2, B3, C2, C3, D2, D3, E2, E3, F2.
 
 ## Lås
 
-_Ej låst._ Väntar på Christoffers ordagranna lås i Docs-chatten, relaterat av PO.
+Låst **A1 B1 C1 D1 E1 F1** (alla ★) enligt PO:s byggkort 2026-12-13. Christoffer godkände uttryckligen 2026-12-13 11:09 (via PO) att låsa A1 B1 C1 D1 E1 F1, bygga på `slice-76-code`, pusha och öppna PR mot `main`, ingen merge. Byggkortet återger godkännandet i sak; något ordagrant citat följde inte med kortet. Avvisat: A2, A3, B2, B3, C2, C3, D2, D3, E2, E3, F2.
