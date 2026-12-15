@@ -9,10 +9,10 @@ import { layoutToPlacements, ROW_GAP } from './placement.ts'
 
 const near = (a: number, b: number) => assert.ok(Math.abs(a - b) < 1e-9, `${a} ≉ ${b}`)
 
-describe('station3d (Slice 76)', () => {
+describe('station3d (Slice 77)', () => {
   it('(a) modelUrl with /traningsplaneringen/ and /', () => {
-    assert.equal(modelUrl('eq-plint', '/traningsplaneringen/', '76'), '/traningsplaneringen/models/eq-plint.glb?v=76')
-    assert.equal(modelUrl('eq-madrass', '/', '76'), '/models/eq-madrass.glb?v=76')
+    assert.equal(modelUrl('eq-plint', '/traningsplaneringen/', '77'), '/traningsplaneringen/models/eq-plint.glb?v=77')
+    assert.equal(modelUrl('eq-madrass', '/', '77'), '/models/eq-madrass.glb?v=77')
   })
 
   it('(b) Slice 76: all 15 known redskap have a .glb; unknown ids do not; count 0 or empty → no button', () => {

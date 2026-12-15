@@ -20,7 +20,8 @@ import { CoachTipStrip } from './CoachTipStrip'
 import { VisualIcon } from '../icons'
 import { EquipmentIcon } from './equipmentMark'
 import { StationSketch } from './StationSketch'
-import { hasPilotPiece, showInline3d, webglAvailable } from '../lib/station3d/pilot'
+import { hasPilotPiece, showInline3d } from '../lib/station3d/pilot'
+import { webglAvailable } from '../lib/station3d/webgl'
 import { layoutForStation } from '../data/stationLayout'
 import { floorTip, validateActivityTip } from '../data/activityTips'
 import { getActivityById } from '../data/seedActivities'
@@ -56,6 +57,8 @@ interface Props {
   /** Slice 32 — admin mode, bank rows only: badges in the heading + the admin actions. */
   adminBadges?: ReactNode
   adminSlot?: ReactNode
+  /** Slice 77 (D1) — Redigera redskap is open on top: the inline 3D box rests so only one WebGL context lives. */
+  covered?: boolean
 }
 
 export function ActivityDetail({
@@ -69,6 +72,7 @@ export function ActivityDetail({
   showStationEquipment = false,
   onEditEquipment,
   onUseSuggestedEquipment,
+  covered,
   onMarkReviewed,
   floor = false,
   adminBadges,
@@ -165,7 +169,7 @@ export function ActivityDetail({
         </p>
         {show3d && mod !== false && !inlineFailed ? (
           <>
-            {mod && !full ? (
+            {mod && !full && !covered ? (
               <mod.InlineStation3D slots={sketchSlots} layout={layoutForStation(activity, stationEquipment)} ui={UI} v={SLICE_NUMBER} resetRef={resetRef} onFailed={() => setInlineFailed(true)} />
             ) : (
               <div className="view3d-inline">{!mod && <p className="view3d-inline-status" role="status">{UI.view3dLoading}</p>}</div>

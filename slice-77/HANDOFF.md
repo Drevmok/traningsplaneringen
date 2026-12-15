@@ -1,6 +1,6 @@
-# Slice 77 — HANDOFF till Builder (FÖRESLAGEN)
+# Slice 77 — HANDOFF till Builder (LÅST)
 
-**Status:** **FÖRESLAGEN**. Byggs först efter Christoffers lås av A–F. Bas main @ `d341384`, docs-gren `slice-77-docs`. **Ingen merge utan Christoffers OK.**
+**Status:** **LÅST** A1 B1 C1 D1 E1 F1 (Christoffer valde A1 och B1 själv 2026-12-15; C1–F1 enligt ★, valt av PO, se `decisions.md`). Bas main @ `d341384`, docs-gren `slice-77-docs`. **Ingen merge utan Christoffers OK.**
 **SQL:** ingen. **Nya beroenden:** inga. **Nya `.glb`:** inga (alla 15 finns).
 **Egen worktree från `d341384`.** Huvudklonen `/workspace/gymnastics-planner` lämnas som den är.
 

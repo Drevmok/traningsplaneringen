@@ -1,8 +1,8 @@
 # Slice 77 — beslut
 
-**Status:** **FÖRESLAGEN**. Bas: main @ `d341384`. Gren: `slice-77-docs`. Detaljer i `README.md` och `HANDOFF.md`.
+**Status:** **LÅST** A1 B1 C1 D1 E1 F1. Bas: main @ `d341384`. Gren: `slice-77-docs`. Detaljer i `README.md` och `HANDOFF.md`.
 
-Godkänd som nästa slice 2026-12-15 06:29 (Christoffer, via PO; citat i `README.md`). A–F är inte låsta.
+Godkänd som nästa slice 2026-12-15 06:29 (Christoffer, via PO; citat i `README.md`). A–F låsta 2026-12-15, se «Lås» nedan.
 
 **De riktiga valen:** A och B. C, D, E och F: ta ★ om inget talar emot.
 
@@ -44,4 +44,4 @@ Avvisas om ★ låses: A2, A3, A4, B2, B3, C2, C3, D2, D3, E2, E3, F2.
 
 ## Lås
 
-Inte låst. Väntar på Christoffers lås av A–F.
+Låst **A1 B1 C1 D1 E1 F1** enligt PO:s byggkort 2026-12-15. Christoffer valde själv **A1** och **B1** 2026-12-15 (via PO). **C1 D1 E1 F1** är rekommendationen (★), valda av PO. Byggkortet återger valen i sak; inget ordagrant låscitat följde med. Avvisat: A2, A3, A4, B2, B3, C2, C3, D2, D3, E2, E3, F2. Push och PR: Christoffer 2026-12-15 06:53 (via PO), ordagrant: «Ja, Byggare Bob får pusha slice-77-code och öppna en PR mot main för Slice 77. Ingen merge.»

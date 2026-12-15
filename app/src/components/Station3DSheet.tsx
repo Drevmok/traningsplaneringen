@@ -22,6 +22,7 @@ import { modelUrl } from '../lib/station3d/modelUrl'
 import { hasModelGlb } from '../lib/station3d/pilot'
 import { layoutToPlacements } from '../lib/station3d/placement'
 import { PLACEHOLDER_COLOR, pieceSize } from '../lib/station3d/placeholders'
+import { createThumbQueue } from '../lib/station3d/thumbQueue'
 import type { StationEquipmentSlot, StationLayout } from '../types'
 
 type Phase = 'loading' | 'ready' | 'failed'
@@ -287,4 +288,87 @@ export default function Station3DSheet({ slots, layout, ui: UI, v, onClose }: Sh
       </div>
     </div>
   )
+}
+
+/* Slice 77 (B1/D1) — static thumbnails per redskap: one hidden WebGL context, one job at a time, released when idle. */
+const THUMB_W = 128
+const THUMB_H = 88
+let thumbGl: { renderer: WebGLRenderer; scene: Scene; camera: PerspectiveCamera; lost: boolean } | null = null
+let thumbsDead = false
+const thumbQueues = new Map<string, ReturnType<typeof createThumbQueue>>()
+
+function thumbContext() {
+  if (thumbGl) return thumbGl
+  const canvas = document.createElement('canvas')
+  canvas.width = THUMB_W
+  canvas.height = THUMB_H
+  const renderer = new WebGLRenderer({ canvas, antialias: true, alpha: true, preserveDrawingBuffer: true })
+  renderer.setPixelRatio(1)
+  renderer.setSize(THUMB_W, THUMB_H, false)
+  const scene = new Scene()
+  scene.background = new Color('#f5f5f4')
+  scene.add(new HemisphereLight('#ffffff', '#b8b4ad', 2.2))
+  const sun = new DirectionalLight('#ffffff', 1.6)
+  sun.position.set(3, 6, 4)
+  scene.add(sun)
+  const gl = { renderer, scene, camera: new PerspectiveCamera(40, THUMB_W / THUMB_H, 0.05, 200), lost: false }
+  canvas.addEventListener('webglcontextlost', (e) => {
+    e.preventDefault()
+    // Our own release also fires this; only an unexpected loss stops the thumbnails (C1: the icons stay).
+    if (thumbGl === gl) gl.lost = thumbsDead = true
+  })
+  thumbGl = gl
+  return gl
+}
+
+function releaseThumbContext() {
+  const gl = thumbGl
+  thumbGl = null
+  if (!gl) return
+  gl.renderer.dispose()
+  if (!gl.renderer.getContext().isContextLost()) gl.renderer.forceContextLoss()
+}
+
+async function renderThumb(id: string, v: string): Promise<string | null> {
+  const model = await loadModel(modelUrl(id, import.meta.env.BASE_URL, v))
+  if (thumbsDead) return null
+  const gl = thumbContext()
+  const [sx, sy, sz] = pieceSize(id)
+  let owned: (BufferGeometry | Material)[] = []
+  let obj: Object3D
+  if (model) obj = model.clone(true)
+  else {
+    const g = new BoxGeometry(sx, sy, sz).translate(0, sy / 2, 0)
+    const m = new MeshStandardMaterial({ color: PLACEHOLDER_COLOR, roughness: 0.85 })
+    owned = [g, m]
+    obj = new Mesh(g, m)
+  }
+  obj.rotation.y = Math.PI / 2
+  gl.scene.add(obj)
+  const el = (35 * Math.PI) / 180
+  const az = (20 * Math.PI) / 180
+  const half = Math.min(Math.PI / 9, Math.atan(Math.tan(Math.PI / 9) * (THUMB_W / THUMB_H)))
+  const dist = (0.5 * Math.hypot(sx, sy, sz)) / Math.sin(half)
+  const ty = sy / 2
+  gl.camera.position.set(dist * Math.cos(el) * Math.sin(az), ty + dist * Math.sin(el), dist * Math.cos(el) * Math.cos(az))
+  gl.camera.lookAt(0, ty, 0)
+  gl.renderer.render(gl.scene, gl.camera)
+  const canvas = gl.renderer.domElement
+  const url = gl.lost
+    ? null
+    : await new Promise<string | null>((res) => canvas.toBlob((b) => res(b ? URL.createObjectURL(b) : null), 'image/png'))
+  gl.scene.remove(obj)
+  for (const o of owned) o.dispose()
+  return gl.lost ? null : url
+}
+
+/** Ask for the thumbnail of one redskap; `cb(url)` once (null = keep the icon). Returns a cancel for a job not started. */
+// oxlint-disable-next-line react/only-export-components -- Slice 77 (E1): the thumbnail queue must live in this lazy chunk.
+export function requestThumb(id: string, v: string, cb: (url: string | null) => void): () => void {
+  let q = thumbQueues.get(v)
+  if (!q) {
+    q = createThumbQueue((pid) => renderThumb(pid, v), releaseThumbContext)
+    thumbQueues.set(v, q)
+  }
+  return q.request(id, cb)
 }

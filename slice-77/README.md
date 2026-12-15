@@ -1,7 +1,7 @@
 # Slice 77 — 3D-bild per enskilt redskap
 
 **App:** Träningsplaneraren
-**Status:** **FÖRESLAGEN**. Bas: main @ `d341384` (Slice 76 + fix M1+M2, PR #89 `2f5e3c1` och PR #90, live 2026-12-13, footer «Slice 76»). Gren: `slice-77-docs`.
+**Status:** **LÅST** A1 B1 C1 D1 E1 F1 (Christoffer valde A1 och B1 själv 2026-12-15; C1–F1 enligt ★, valt av PO, se `decisions.md`). Bas: main @ `d341384` (Slice 76 + fix M1+M2, PR #89 `2f5e3c1` och PR #90, live 2026-12-13, footer «Slice 76»). Gren: `slice-77-docs`.
 **Uppdrag:** Första av tre steg som Christoffer godkände 2026-12-15 06:29 (via PO), ordagrant: «Kör på med enskilda redskapsbilder i 3D och sedan en stations redigerare i admin läge som gör att man kan arrangera om stationer på ett enkelt sätt för att stationen skall bli så enkel som möjligt. Det hade också varit coolt att få till en hallöversikt som var helt i 3D så man kan se den fulla planeringen i detalj från en översiktsbild och därifrån enkelt kunna flytta runt på stationerna.» Ordning: (a) Slice 77 3D-bild per redskap, (b) stationsredigerare i adminläge, (c) hallöversikt helt i 3D.
 **Effort:** **M**. Inga nya beroenden, inga nya `.glb`, ingen SQL. Större slice: kräver Christoffers lås (PROJECT.md).
 
