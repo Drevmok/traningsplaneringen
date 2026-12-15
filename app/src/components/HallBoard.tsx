@@ -888,6 +888,7 @@ export function HallBoard({
           stationEquipment={detailItem.stationEquipment}
           onEditEquipment={() => setComposeOpen(true)}
           onUseSuggestedEquipment={handleUseSuggested}
+          covered={composeOpen}
         />
       )}
 

@@ -980,6 +980,10 @@ textarea.export-url {
   border-radius: 8px;
 }
 
+.equipment-thumb {
+  object-fit: contain;
+}
+
 .station-sketch-wrap {
   margin: 8px 0 12px;
 }

@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react'
 import {
   composeTitleWithName,
   stationEquipmentLabelText,
+  SLICE_NUMBER,
   UI,
 } from '../data/blockMeta'
 import {
@@ -13,7 +14,7 @@ import {
 } from '../data/equipmentPieces'
 import { clubAvailableSet, clubMissingCopy, missingClubPieces } from '../lib/clubEquipment'
 import { useClubEquipment } from '../lib/clubEquipmentFetch'
-import { EquipmentIcon } from './equipmentMark'
+import { PieceThumb } from './PieceThumb'
 import { useBodyScrollLock } from '../lib/bodyScrollLock'
 import type { StationEquipmentSlot } from '../types'
 
@@ -199,7 +200,7 @@ export function StationComposeSheet({
                 const gone = missingIds.has(s.pieceId)
                 return (
                   <li key={s.pieceId} className={`station-compose-recipe-row${gone ? ' club-missing' : ''}`}>
-                    <EquipmentIcon pieceId={s.pieceId} />
+                    <PieceThumb pieceId={s.pieceId} v={SLICE_NUMBER} />
                     <span className="station-compose-recipe-label">
                       {stationEquipmentLabelText(label, s.count)}
                     </span>
@@ -270,7 +271,7 @@ export function StationComposeSheet({
                     }
                     onClick={() => addPiece(piece.id)}
                   >
-                    <EquipmentIcon pieceId={piece.id} />
+                    <PieceThumb pieceId={piece.id} v={SLICE_NUMBER} />
                     <span>{piece.labelSv}</span>
                   </button>
                 </li>
