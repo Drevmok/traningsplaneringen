@@ -3258,3 +3258,53 @@
     overflow: auto;
   }
 }
+
+/* Slice 78 (B1/C1) — 3D station editor: compact on 390×844 and 844×390 without horizontal scroll. */
+.station-editor-sheet {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.station-editor-canvas {
+  display: block;
+  width: 100%;
+  height: min(46dvh, 360px);
+  touch-action: none;
+  border-radius: 8px;
+  outline-offset: 2px;
+}
+.station-editor-boxes {
+  margin: 0;
+  font-size: 0.85rem;
+}
+.station-editor-chips,
+.station-editor-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+.station-editor-chip {
+  min-height: 36px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  border: 1px solid #cbd5e1;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+.station-editor-chip.is-selected {
+  border-color: #0f766e;
+  background: #0f766e;
+  color: #fff;
+}
+.station-editor-controls button {
+  min-height: 40px;
+}
+@media (max-height: 460px) {
+  .station-editor-canvas {
+    height: min(42dvh, 180px);
+  }
+}

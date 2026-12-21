@@ -67,6 +67,8 @@ export const unhideRow = (entry: AdminEntry) => writeRow(entry, { status: 'publi
 export const markRowReviewed = (entry: AdminEntry) => writeRow(entry, { needs_coach_review: false })
 /** Saving counts as reviewed (Slice 30 D1 parity). updated_by is stamped by the database. */
 export const saveRow = (entry: AdminEntry, patch: BankPatch) => writeRow(entry, { ...patch, needs_coach_review: false })
+/** Slice 78 (D1): direct layout save — touches only default_station_layout. */
+export const saveLayout = (entry: AdminEntry, layout: StationLayout | null) => writeRow(entry, { default_station_layout: layout })
 
 /** Slice 47: id prefixes the bank's id rule allows (`^(gather|warm|tech|strength|fun)-[a-z0-9-]{2,60}$`). */
 const PREFIX: Record<BlockType, string> = {

@@ -5,7 +5,7 @@ import { useAdminBank } from '../lib/admin/useAdmin'
 import type { AdminEntry } from '../lib/admin/state'
 import { ActivityCard } from './ActivityCard'
 import { ActivityDetail } from './ActivityDetail'
-import AdminBankForm from './AdminBankForm'
+import AdminBankForm, { AdminArrangeSheet } from './AdminBankForm'
 import { AdminDetailPanel } from './AdminDetailPanel'
 import { AdminStatusBadge } from './AdminStatusBadge'
 import ClubAdminSection from './ClubAdminSection'
@@ -36,6 +36,7 @@ export default function AdminArea({ onBack }: { onBack: () => void }) {
   const bank = useAdminBank()
   const [openId, setOpenId] = useState<string | null>(null)
   const [form, setForm] = useState<{ mode: 'new' } | { mode: 'edit'; id: string; layout?: boolean } | null>(null)
+  const [arrangeId, setArrangeId] = useState<string | null>(null)
   const [importOpen, setImportOpen] = useState(false)
   const [toast, setToast] = useState<string | null>(null)
 
@@ -118,8 +119,26 @@ export default function AdminArea({ onBack }: { onBack: () => void }) {
         <ActivityDetail
           activity={open.activity}
           onClose={() => setOpenId(null)}
+          covered={form !== null || arrangeId !== null}
           adminBadges={badges(open)}
-          adminSlot={<AdminDetailPanel id={open.activity.id} onToast={setToast} onEdit={() => setForm({ mode: 'edit', id: open.activity.id })} />}
+          adminSlot={
+            <AdminDetailPanel
+              id={open.activity.id}
+              onToast={setToast}
+              onEdit={() => setForm({ mode: 'edit', id: open.activity.id })}
+              onArrange={() => setArrangeId(open.activity.id)}
+            />
+          }
+        />
+      )}
+      {arrangeId && (
+        <AdminArrangeSheet
+          id={arrangeId}
+          onClose={() => setArrangeId(null)}
+          onSaved={() => {
+            setArrangeId(null)
+            setToast(UI.adminSaved)
+          }}
         />
       )}
       {form && (

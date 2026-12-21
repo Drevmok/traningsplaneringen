@@ -5,7 +5,7 @@ import { seedActivities } from '../../data/seedActivities.ts'
 import { setBankEnvForTests } from '../bankConfig.ts'
 import { resetBankForTests } from '../bank.ts'
 import { setAdminClientForTests } from './client.ts'
-import { approveRow, hideRow, insertPendingRow, markRowReviewed, newBankId, pendingRow, saveRow, writeRow, type BankPatch } from './bankWrite.ts'
+import { approveRow, hideRow, insertPendingRow, markRowReviewed, newBankId, pendingRow, saveLayout, saveRow, writeRow, type BankPatch } from './bankWrite.ts'
 import { getAdminBank, resetAdminStateForTests, type AdminEntry } from './state.ts'
 import { refreshAdminRow, setAdminEntries } from './adminBank.ts'
 import { activityToBankRow } from '../bankRow.ts'
@@ -296,5 +296,30 @@ describe('insertPendingRow (Slice 47 D2)', () => {
     setAdminClientForTests(f)
     assert.equal(await insertPendingRow(patch()), 'offline')
     assert.equal(f.rows.length, 0)
+  })
+})
+
+describe('saveLayout (Slice 78)', () => {
+  it('sends only default_station_layout (not status, tags or needs_coach_review)', async () => {
+    const f = fake({ data: [{ id: entry.activity.id }], error: null })
+    setAdminClientForTests(f)
+    const layout = { v: 1 as const, poses: [{ pieceId: 'eq-plint', x: 0.4, z: 0.5, yaw: 0 }] }
+    assert.equal(await saveLayout(entry, layout), 'ok')
+    assert.deepEqual(f.log[0].update, { default_station_layout: layout })
+    const u = f.log[0].update as Record<string, unknown>
+    assert.equal('status' in u, false)
+    assert.equal('tags' in u, false)
+    assert.equal('needs_coach_review' in u, false)
+    assert.equal('updated_by' in u, false)
+  })
+  it('supports null to reset layout and returns conflict when 0 rows match', async () => {
+    const f = fake({ data: [{ id: entry.activity.id }], error: null })
+    setAdminClientForTests(f)
+    assert.equal(await saveLayout(entry, null), 'ok')
+    assert.deepEqual(f.log[0].update, { default_station_layout: null })
+
+    const c = fake({ data: [], error: null })
+    setAdminClientForTests(c)
+    assert.equal(await saveLayout(entry, null), 'conflict')
   })
 })
