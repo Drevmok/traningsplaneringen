@@ -75,7 +75,7 @@ export function AdminDetailPanel({ id, onToast, onEdit, onArrange }: Props) {
               {UI.adminApprove}
             </button>
             {canArrange && (
-              <button type="button" className="btn-secondary" disabled={busy} onClick={onArrange}>
+              <button type="button" className="btn-secondary" disabled={disabled} onClick={onArrange}>
                 {UI.adminArrangeStation}
               </button>
             )}
@@ -90,7 +90,7 @@ export function AdminDetailPanel({ id, onToast, onEdit, onArrange }: Props) {
         {current.status === 'published' && (
           <>
             {canArrange && (
-              <button type="button" className="btn-secondary" disabled={busy} onClick={onArrange}>
+              <button type="button" className="btn-secondary" disabled={disabled} onClick={onArrange}>
                 {UI.adminArrangeStation}
               </button>
             )}
@@ -108,7 +108,7 @@ export function AdminDetailPanel({ id, onToast, onEdit, onArrange }: Props) {
               {UI.adminUnhide}
             </button>
             {canArrange && (
-              <button type="button" className="btn-secondary" disabled={busy} onClick={onArrange}>
+              <button type="button" className="btn-secondary" disabled={disabled} onClick={onArrange}>
                 {UI.adminArrangeStation}
               </button>
             )}
