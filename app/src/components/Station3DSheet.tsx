@@ -442,8 +442,7 @@ export function AdminStationEditorSheet({
     cbRef.current = { onClose, onFailed }
   })
 
-  posesRef.current = poses
-  selectedRef.current = selected
+
 
   const commitPoses = useCallback((next: StationPose[], pushUndo = true) => {
     if (pushUndo) setHistory((h) => pushHistory(h, posesRef.current))
@@ -481,6 +480,8 @@ export function AdminStationEditorSheet({
   }, [slots])
 
   useEffect(() => {
+    posesRef.current = poses
+    selectedRef.current = selected
     syncSceneRef.current()
   }, [poses, selected])
 
@@ -813,7 +814,6 @@ export function AdminStationEditorSheet({
   }
 
   const currentPose = poses[selected]
-  const currentLabel = currentPose ? (getEquipmentPiece(currentPose.pieceId)?.labelSv ?? currentPose.pieceId) : ''
   const currentLayers = currentPose ? Math.round((currentPose.y ?? 0) * MAX_LAYERS) : 0
   const currentLayout: StationLayout = !reset && start.surface ? { v: 1, poses, surface: start.surface } : { v: 1, poses }
   const dirty = reset ? initialLayout !== undefined : !sameLayout(currentLayout, start)
@@ -872,7 +872,6 @@ export function AdminStationEditorSheet({
             <button
               type="button"
               className="btn-secondary"
-              aria-label={UI.stationLayoutRotateAria(currentLabel)}
               onClick={() => mutateSelected((p) => rotatePose(p))}
             >
               {UI.stationEditorRotate45}
@@ -880,7 +879,6 @@ export function AdminStationEditorSheet({
             <button
               type="button"
               className="btn-secondary"
-              aria-label={UI.stationLayoutRaiseAria(currentLabel)}
               disabled={currentLayers >= MAX_LAYERS}
               onClick={() => mutateSelected((p) => liftPose(p, 1))}
             >
@@ -889,7 +887,6 @@ export function AdminStationEditorSheet({
             <button
               type="button"
               className="btn-secondary"
-              aria-label={UI.stationLayoutLowerAria(currentLabel)}
               disabled={currentLayers <= 0}
               onClick={() => mutateSelected((p) => liftPose(p, -1))}
             >

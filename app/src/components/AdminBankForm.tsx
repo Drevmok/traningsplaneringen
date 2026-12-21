@@ -329,7 +329,7 @@ interface ArrangeProps {
 export function AdminArrangeSheet({ id, onClose, onSaved }: ArrangeProps) {
   const bank = useAdminBank()
   const online = useOnline()
-  const entry = bank.byId.get(id)
+  const [entry] = useState(() => bank.byId.get(id))
   const [mod, setMod] = useState<typeof import('./Station3DSheet') | null | false>(() => (webglAvailable() ? null : false))
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState<'conflict' | 'failed' | 'offline' | null>(null)
