@@ -10,13 +10,15 @@ interface Props {
   id: string
   onToast: (text: string) => void
   onEdit: () => void
+  onArrange?: () => void
 }
 
 /**
  * Slice 32 — screen-spec §5, admin mode only, bank rows only.
  * pending: Godkänn · Ändra i banken · Dölj för alla (Slice 47 D2: every admin, the author too) — published: Ändra i banken · Dölj för alla — hidden: Visa igen · Ändra i banken.
+ * Slice 78 (A1): Teknik rows with equipment also show «Arrangera station».
  */
-export function AdminDetailPanel({ id, onToast, onEdit }: Props) {
+export function AdminDetailPanel({ id, onToast, onEdit, onArrange }: Props) {
   const bank = useAdminBank()
   const online = useOnline()
   const entry = bank.byId.get(id)
@@ -43,6 +45,12 @@ export function AdminDetailPanel({ id, onToast, onEdit }: Props) {
   }
 
   const current = entry
+  const canArrange = Boolean(
+    onArrange &&
+      current.activity.blockType === 'techniques' &&
+      (current.activity.defaultStationEquipment?.length ?? 0) > 0,
+  )
+
   return (
     <div className="admin-detail">
       {current.needsReview && (
@@ -66,6 +74,11 @@ export function AdminDetailPanel({ id, onToast, onEdit }: Props) {
             <button type="button" className="btn-primary" disabled={disabled} onClick={() => void run(() => approveRow(current), UI.adminApproved)}>
               {UI.adminApprove}
             </button>
+            {canArrange && (
+              <button type="button" className="btn-secondary" disabled={disabled} onClick={onArrange}>
+                {UI.adminArrangeStation}
+              </button>
+            )}
             <button type="button" className="btn-secondary" disabled={disabled} onClick={onEdit}>
               {UI.adminEdit}
             </button>
@@ -76,6 +89,11 @@ export function AdminDetailPanel({ id, onToast, onEdit }: Props) {
         )}
         {current.status === 'published' && (
           <>
+            {canArrange && (
+              <button type="button" className="btn-secondary" disabled={disabled} onClick={onArrange}>
+                {UI.adminArrangeStation}
+              </button>
+            )}
             <button type="button" className="btn-secondary" disabled={disabled} onClick={onEdit}>
               {UI.adminEdit}
             </button>
@@ -89,6 +107,11 @@ export function AdminDetailPanel({ id, onToast, onEdit }: Props) {
             <button type="button" className="btn-secondary" disabled={disabled} onClick={() => void run(() => unhideRow(current), UI.adminUnhidden)}>
               {UI.adminUnhide}
             </button>
+            {canArrange && (
+              <button type="button" className="btn-secondary" disabled={disabled} onClick={onArrange}>
+                {UI.adminArrangeStation}
+              </button>
+            )}
             <button type="button" className="btn-secondary" disabled={disabled} onClick={onEdit}>
               {UI.adminEdit}
             </button>

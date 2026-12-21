@@ -71,6 +71,7 @@ let stepWeekId: string | null = null
 
 const ClubPublishDialog = lazy(() => import('./AdminDetailPanel').then((m) => ({ default: m.ClubPublishDialog })))
 const AdminDetailPanel = lazy(() => import('./AdminDetailPanel').then((m) => ({ default: m.AdminDetailPanel })))
+const AdminArrangeSheet = lazy(() => import('./AdminBankForm').then((m) => ({ default: m.AdminArrangeSheet })))
 
 interface Props {
   session: Session
@@ -154,6 +155,7 @@ export function SessionBuilder({
   const [showNewWeek, setShowNewWeek] = useState(false)
   const [moreOpen, setMoreOpen] = useState(false)
   const [bankEditId, setBankEditId] = useState<string | null>(null)
+  const [arrangeId, setArrangeId] = useState<string | null>(null)
   const admin = useAdmin()
   const adminBank = useAdminBank()
   // Admin mode, bank rows only: the detail shows the admin copy (live after a write), and only
@@ -665,6 +667,7 @@ export function SessionBuilder({
       {detailActivity && detailShown && (
         <ActivityDetail
           activity={detailShown}
+          covered={Boolean(bankEditId) || Boolean(arrangeId)}
           onAdd={!detailCanAdd ? undefined : handleAddFromDetail}
           adminBadges={
             detailEntry ? (
@@ -683,6 +686,7 @@ export function SessionBuilder({
                   id={detailEntry.activity.id}
                   onToast={showToast}
                   onEdit={() => setBankEditId(detailEntry.activity.id)}
+                  onArrange={() => setArrangeId(detailEntry.activity.id)}
                 />
               </Suspense>
             ) : undefined
@@ -812,6 +816,18 @@ export function SessionBuilder({
             onCancel={() => setBankEditId(null)}
             onSaved={() => {
               setBankEditId(null)
+              showToast(UI.adminSaved)
+            }}
+          />
+        </Suspense>
+      )}
+      {arrangeId && admin.state === 'admin' && (
+        <Suspense fallback={null}>
+          <AdminArrangeSheet
+            id={arrangeId}
+            onClose={() => setArrangeId(null)}
+            onSaved={() => {
+              setArrangeId(null)
               showToast(UI.adminSaved)
             }}
           />

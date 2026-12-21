@@ -1,16 +1,17 @@
-import { useState, type FormEvent } from 'react'
-import { BLOCK_LABELS, BLOCK_ORDER, stationEquipmentLabelText, UI } from '../data/blockMeta'
+import { useEffect, useState, type FormEvent } from 'react'
+import { BLOCK_LABELS, BLOCK_ORDER, SLICE_NUMBER, stationEquipmentLabelText, UI } from '../data/blockMeta'
 import { getEquipmentPiece } from '../data/equipmentPieces'
 import { useBodyScrollLock } from '../lib/bodyScrollLock'
 import { parseStartTime } from '../lib/admin/adminFormat'
 import { useAdminBank, useOnline } from '../lib/admin/useAdmin'
-import { insertPendingRow, saveRow, type BankPatch } from '../lib/admin/bankWrite'
+import { insertPendingRow, saveLayout, saveRow, type BankPatch } from '../lib/admin/bankWrite'
 import { ownActivityIssues, parseHowLines, type OwnDraft, type OwnIssue } from '../lib/ownActivities'
 import { formatSourceTime, sanitizeSource } from '../lib/source'
-import type { BlockType, StationEquipmentSlot } from '../types'
+import type { BlockType, StationEquipmentSlot, StationLayout } from '../types'
 import { EquipmentIcon } from './equipmentMark'
 import { StationComposeSheet } from './StationComposeSheet'
 import { StationLayoutSheet } from './StationLayoutSheet'
+import { webglAvailable } from '../lib/station3d/webgl'
 import { syncLayout } from '../data/stationLayout'
 import { composeHowTo, waitingText } from '../lib/waitingLine'
 
@@ -67,6 +68,18 @@ export default function AdminBankForm({ mode = 'edit', id = '', openLayout, onSa
   const [placing, setPlacing] = useState(
     openLayout === true && draft.blockType === 'techniques' && draft.equipment.length > 0,
   )
+  const [editorMod, setEditorMod] = useState<typeof import('./Station3DSheet') | null | false>(() => (webglAvailable() ? null : false))
+  useEffect(() => {
+    if (!placing || editorMod !== null) return
+    let on = true
+    import('./Station3DSheet').then(
+      (m) => on && setEditorMod(m),
+      () => on && setEditorMod(false),
+    )
+    return () => {
+      on = false
+    }
+  }, [placing, editorMod])
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState<'conflict' | 'failed' | null>(null)
 
@@ -257,7 +270,23 @@ export default function AdminBankForm({ mode = 'edit', id = '', openLayout, onSa
           </p>
         )}
       </form>
-      {placing && (
+      {placing && editorMod && (
+        <editorMod.AdminStationEditorSheet
+          slots={draft.equipment}
+          initialLayout={draft.layout}
+          title={draft.title || UI.stationEditorTitle}
+          ui={UI}
+          v={SLICE_NUMBER}
+          mode="form"
+          onClose={() => setPlacing(false)}
+          onFailed={() => setEditorMod(false)}
+          onDone={(layout) => {
+            set('layout', layout)
+            setPlacing(false)
+          }}
+        />
+      )}
+      {placing && editorMod === false && (
         <StationLayoutSheet
           slots={draft.equipment}
           initialLayout={draft.layout}
@@ -287,5 +316,84 @@ export default function AdminBankForm({ mode = 'edit', id = '', openLayout, onSa
         />
       )}
     </div>
+  )
+}
+
+interface ArrangeProps {
+  id: string
+  onClose: () => void
+  onSaved: () => void
+}
+
+/** Slice 78 (A1/B1/D1/E1) — direct-mode station editor (3D with 2.5D fallback when WebGL is unavailable). */
+export function AdminArrangeSheet({ id, onClose, onSaved }: ArrangeProps) {
+  const bank = useAdminBank()
+  const online = useOnline()
+  const [entry] = useState(() => bank.byId.get(id))
+  const [mod, setMod] = useState<typeof import('./Station3DSheet') | null | false>(() => (webglAvailable() ? null : false))
+  const [saving, setSaving] = useState(false)
+  const [error, setError] = useState<'conflict' | 'failed' | 'offline' | null>(null)
+
+  useEffect(() => {
+    if (mod !== null) return
+    let on = true
+    import('./Station3DSheet').then(
+      (m) => on && setMod(m),
+      () => on && setMod(false),
+    )
+    return () => {
+      on = false
+    }
+  }, [mod])
+
+  if (!entry) return null
+  const slots = entry.activity.defaultStationEquipment ?? []
+  if (slots.length === 0) return null
+
+  const handleSave = async (layout?: StationLayout) => {
+    if (!online) {
+      setError('offline')
+      return
+    }
+    setSaving(true)
+    setError(null)
+    const result = await saveLayout(entry, layout ?? null)
+    setSaving(false)
+    if (result === 'ok') onSaved()
+    else setError(result)
+  }
+
+  if (mod === false) {
+    return (
+      <StationLayoutSheet
+        slots={slots}
+        initialLayout={entry.activity.defaultStationLayout}
+        onClose={onClose}
+        onDone={(layout) => {
+          void handleSave(layout)
+        }}
+      />
+    )
+  }
+
+  if (!mod) return null
+
+  return (
+    <mod.AdminStationEditorSheet
+      slots={slots}
+      initialLayout={entry.activity.defaultStationLayout}
+      title={entry.activity.title}
+      ui={UI}
+      v={SLICE_NUMBER}
+      mode="direct"
+      saving={saving}
+      error={error}
+      online={online}
+      onClose={onClose}
+      onFailed={() => setMod(false)}
+      onDone={(layout) => {
+        void handleSave(layout)
+      }}
+    />
   )
 }
