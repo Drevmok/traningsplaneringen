@@ -38,6 +38,7 @@ async function openHall() {
   const b = p.locator('.builder-actions .builder-hall')
   if (await b.isVisible()) await b.click()
   else { await p.locator('.more-menu > button').click(); await p.locator('.more-menu-panel').getByRole('button', { name: 'Hallöversikt' }).click() }
+  { const t = p.getByRole('button', { name: '2D', exact: true }); if (await t.count()) { await t.first().click(); await p.waitForTimeout(300) } } // Slice 79 A1: 3D default → 2D
   await p.locator('.hall-canvas').first().waitFor()
   await p.waitForTimeout(500)
 }
@@ -188,7 +189,7 @@ await attempt('L', async () => {
   check('AC13', 'Stacked pass saved on main → opens with the stored positions, nothing re-laid out', JSON.stringify(d.hallPlacements) === JSON.stringify(s.hallPlacements))
   await shot('12_saved_stack_unchanged')
   // AC14: Hallöversikt controls identical to main for the same pass
-  const btns = async () => (await p.locator('.hall-board button:visible, .hall-view button:visible').allInnerTexts()).map((t) => t.trim()).filter(Boolean).sort().join('|')
+  const btns = async () => (await p.locator('.hall-board button:visible, .hall-view button:visible').allInnerTexts()).map((t) => t.trim()).filter((t) => t && !['2D', '3D', 'Återställ vy'].includes(t)).sort().join('|') // Slice 79: 2D/3D-växel + Återställ vy
   const br = await btns()
   await loadDraftAndOpen(MAIN, json); await openHall()
   const mn = await btns()
