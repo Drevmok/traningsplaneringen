@@ -32,7 +32,9 @@ import { modelUrl } from '../lib/station3d/modelUrl'
 import { hasModelGlb } from '../lib/station3d/pilot'
 import { LAYER_M, layoutToPlacements, SCALE_X, SCALE_Z } from '../lib/station3d/placement'
 import { PLACEHOLDER_COLOR, pieceSize } from '../lib/station3d/placeholders'
+import { enterVisible3dView, hasVisible3dView, leaveVisible3dView, registerThumbControl } from '../lib/station3d/contextGuard'
 import { createThumbQueue } from '../lib/station3d/thumbQueue'
+export { Hall3DView, type Hall3DViewProps } from './Hall3DView'
 import type { StationEquipmentSlot, StationLayout, StationPose } from '../types'
 
 type Phase = 'loading' | 'ready' | 'failed'
@@ -56,21 +58,30 @@ interface ViewerProps {
  * and the sheet (`full`: free tilt and zoom). One WebGL context per mount; the cleanup releases it (E1).
  */
 function StationViewer({ slots, layout, v, variant, resetRef, hidden, className, ariaLabel, onReady, onFailed }: ViewerProps) {
-  const canvasRef = useRef<HTMLCanvasElement>(null)
+  const hostRef = useRef<HTMLDivElement>(null)
   const cb = useRef({ onReady, onFailed })
   useEffect(() => {
     cb.current = { onReady, onFailed }
   })
 
   useEffect(() => {
-    const canvas = canvasRef.current
-    if (!canvas) return
+    const host = hostRef.current
+    if (!host) return
+    thumbsDead = false
+    enterVisible3dView()
     const inline = variant === 'inline'
     let alive = true
+    const canvas = document.createElement('canvas')
+    canvas.style.cssText = 'display:block;width:100%;height:100%'
+    canvas.setAttribute('role', 'img')
+    canvas.setAttribute('aria-label', ariaLabel)
+    host.appendChild(canvas)
     let renderer: WebGLRenderer
     try {
       renderer = new WebGLRenderer({ canvas, antialias: true })
     } catch {
+      canvas.remove()
+      leaveVisible3dView()
       cb.current.onFailed()
       return
     }
@@ -93,7 +104,10 @@ function StationViewer({ slots, layout, v, variant, resetRef, hidden, className,
     } else {
       controls.maxPolarAngle = Math.PI / 2 - 0.05
     }
-    const render = () => renderer.render(scene, camera)
+    const render = () => {
+      if (!alive || renderer.getContext().isContextLost()) return
+      renderer.render(scene, camera)
+    }
     controls.addEventListener('change', render)
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2))
 
@@ -192,10 +206,12 @@ function StationViewer({ slots, layout, v, variant, resetRef, hidden, className,
       for (const o of owned) o.dispose()
       renderer.dispose()
       if (!renderer.getContext().isContextLost()) renderer.forceContextLoss()
+      canvas.remove()
+      leaveVisible3dView()
     }
-  }, [slots, layout, v, variant, resetRef])
+  }, [slots, layout, v, variant, resetRef, ariaLabel])
 
-  return <canvas ref={canvasRef} className={className} hidden={hidden} aria-label={ariaLabel} role="img" />
+  return <div ref={hostRef} className={className} hidden={hidden} />
 }
 
 interface SheetProps {
@@ -307,6 +323,16 @@ let thumbGl: { renderer: WebGLRenderer; scene: Scene; camera: PerspectiveCamera;
 let thumbsDead = false
 const thumbQueues = new Map<string, ReturnType<typeof createThumbQueue>>()
 
+registerThumbControl({
+  pause() {
+    for (const q of thumbQueues.values()) q.pause()
+    releaseThumbContext()
+  },
+  resume() {
+    for (const q of thumbQueues.values()) q.resume()
+  },
+})
+
 function thumbContext() {
   if (thumbGl) return thumbGl
   const canvas = document.createElement('canvas')
@@ -340,8 +366,9 @@ function releaseThumbContext() {
 }
 
 async function renderThumb(id: string, v: string): Promise<string | null> {
+  if (thumbsDead || hasVisible3dView()) return null
   const model = await loadModel(modelUrl(id, import.meta.env.BASE_URL, v))
-  if (thumbsDead) return null
+  if (thumbsDead || hasVisible3dView()) return null
   const gl = thumbContext()
   const [sx, sy, sz] = pieceSize(id)
   let owned: (BufferGeometry | Material)[] = []
@@ -364,12 +391,13 @@ async function renderThumb(id: string, v: string): Promise<string | null> {
   gl.camera.lookAt(0, ty, 0)
   gl.renderer.render(gl.scene, gl.camera)
   const canvas = gl.renderer.domElement
-  const url = gl.lost
-    ? null
-    : await new Promise<string | null>((res) => canvas.toBlob((b) => res(b ? URL.createObjectURL(b) : null), 'image/png'))
+  const url =
+    gl.lost || hasVisible3dView()
+      ? null
+      : await new Promise<string | null>((res) => canvas.toBlob((b) => res(b ? URL.createObjectURL(b) : null), 'image/png'))
   gl.scene.remove(obj)
   for (const o of owned) o.dispose()
-  return gl.lost ? null : url
+  return gl.lost || hasVisible3dView() ? null : url
 }
 
 /** Ask for the thumbnail of one redskap; `cb(url)` once (null = keep the icon). Returns a cancel for a job not started. */
@@ -432,7 +460,7 @@ export function AdminStationEditorSheet({
   const [phase, setPhase] = useState<Phase>('loading')
   const [boxes, setBoxes] = useState<string[]>([])
 
-  const canvasRef = useRef<HTMLCanvasElement>(null)
+  const hostRef = useRef<HTMLDivElement>(null)
   const posesRef = useRef<StationPose[]>(poses)
   const selectedRef = useRef<number>(selected)
   const syncSceneRef = useRef<() => void>(() => {})
@@ -486,13 +514,22 @@ export function AdminStationEditorSheet({
   }, [poses, selected])
 
   useEffect(() => {
-    const canvas = canvasRef.current
-    if (!canvas) return
+    const host = hostRef.current
+    if (!host) return
+    thumbsDead = false
+    enterVisible3dView()
     let alive = true
+    const canvas = document.createElement('canvas')
+    canvas.style.cssText = 'display:block;width:100%;height:100%'
+    canvas.setAttribute('role', 'img')
+    canvas.setAttribute('aria-label', UI.view3dCanvasAria)
+    host.appendChild(canvas)
     let renderer: WebGLRenderer
     try {
       renderer = new WebGLRenderer({ canvas, antialias: true })
     } catch {
+      canvas.remove()
+      leaveVisible3dView()
       cbRef.current.onFailed?.()
       return
     }
@@ -510,7 +547,10 @@ export function AdminStationEditorSheet({
     controls.maxPolarAngle = Math.PI / 2 - 0.08
     canvas.style.touchAction = 'none'
 
-    const render = () => renderer.render(scene, camera)
+    const render = () => {
+      if (!alive || renderer.getContext().isContextLost()) return
+      renderer.render(scene, camera)
+    }
     controls.addEventListener('change', render)
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2))
 
@@ -777,8 +817,10 @@ export function AdminStationEditorSheet({
       for (const o of owned) o.dispose()
       renderer.dispose()
       if (!renderer.getContext().isContextLost()) renderer.forceContextLoss()
+      canvas.remove()
+      leaveVisible3dView()
     }
-  }, [slots, v])
+  }, [slots, v, UI.view3dCanvasAria])
 
   const handleKeyDown = (e: ReactKeyboardEvent<HTMLDivElement>) => {
     const tag = (e.target as HTMLElement | null)?.tagName
@@ -838,12 +880,10 @@ export function AdminStationEditorSheet({
         <p className="station-layout-hint" role="status">
           {phase === 'loading' ? UI.view3dLoading : UI.stationEditorHint}
         </p>
-        <canvas
-          ref={canvasRef}
+        <div
+          ref={hostRef}
           className="station-editor-canvas"
           tabIndex={0}
-          aria-label={UI.view3dCanvasAria}
-          role="img"
         />
         {phase === 'ready' && boxes.length > 0 && (
           <p className="muted station-editor-boxes">{UI.view3dBoxes.replace('{lista}', boxes.join(', '))}</p>

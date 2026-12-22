@@ -38,6 +38,7 @@ async function openHall(p) {
   if (await b.isVisible()) await b.click()
   else { await p.getByRole('button', { name: 'Fler saker med passet' }).click(); await p.locator('.more-menu-panel button').filter({ hasText: /^Hallöversikt$/ }).first().click() }
   await p.locator('.hall-board').waitFor(); await p.waitForTimeout(500)
+  { const t = p.getByRole('button', { name: '2D', exact: true }); if (await t.count()) { await t.first().click(); await p.waitForTimeout(300) } } // Slice 79 A1: 3D default → 2D
 }
 async function touchDrag(p, from, to, steps = 8) {
   const s = await p.context().newCDPSession(p)
