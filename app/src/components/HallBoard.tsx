@@ -155,6 +155,7 @@ export function HallBoard({
   const showFlow = isHallShowFlow(session)
   const isFloor = hallMode === 'floor'
   const showHall3d = !isFloor && hallView === '3d' && mod3d !== false
+  const tapPlace = isNarrow || showHall3d
   const retryHall3d = () => {
     if (mod3d === false) setMod3d(null)
     setHallView('3d')
@@ -414,7 +415,7 @@ export function HallBoard({
   function handleChipClick(itemId: string) {
     if (recentlyDragged()) return
     const isUnplaced = unplaced.some((it) => it.id === itemId)
-    if (!isFloor && isNarrow && isUnplaced) {
+    if (!isFloor && tapPlace && isUnplaced) {
       setPlaceModeItemId((prev) => (prev === itemId ? null : itemId))
       setSelectedItemId(itemId)
       return
@@ -885,7 +886,7 @@ export function HallBoard({
                   {UI.hallUnplacedStations} ({unplaced.length})
                 </h2>
 
-                {placeModeItemId && isNarrow && (
+                {placeModeItemId && tapPlace && (
                   <p className="hall-place-mode-hint" role="status">
                     {UI.hallPlaceHere}
                   </p>
