@@ -665,8 +665,7 @@ export function SessionBuilder({
       </div>
 
       {detailActivity && detailShown && (
-        <ActivityDetail
-          activity={detailShown}
+        <ActivityDetail key={detailShown.id} activity={detailShown}
           covered={Boolean(bankEditId) || Boolean(arrangeId)}
           onAdd={!detailCanAdd ? undefined : handleAddFromDetail}
           adminBadges={

@@ -15,6 +15,7 @@ import {
   hallUnplacedWithCountText,
   hallStationMovedText,
   stationEquipmentLabelText,
+  SLICE_NUMBER,
   UI,
 } from '../data/blockMeta'
 import { aggregateStationEquipment } from '../data/equipmentPieces'
@@ -76,6 +77,7 @@ import { useClubEquipment } from '../lib/clubEquipmentFetch'
 import { hallSetupSteps } from '../lib/hallSetup'
 import { equipmentLine } from '../lib/stationCards'
 import { StationSketch } from './StationSketch'
+import { webglAvailable } from '../lib/station3d/webgl'
 
 interface Props {
   session: Session
@@ -102,6 +104,10 @@ export function HallBoard({
   const [hallMode, setHallMode] = useState<HallMode>(
     initialFloor ? 'floor' : 'edit',
   )
+  const [hallView, setHallView] = useState<'3d' | '2d'>(() =>
+    !initialFloor && webglAvailable() ? '3d' : '2d',
+  )
+  const [mod3d, setMod3d] = useState<typeof import('./Station3DSheet') | null | false>(null)
   /** Slice 48 C1 — pointer drag: live marker position + which chip is lifted. */
   const [dragPreview, setDragPreview] = useState<{ id: string; x: number; y: number } | null>(null)
   const [draggingId, setDraggingId] = useState<string | null>(null)
@@ -148,6 +154,22 @@ export function HallBoard({
   const activeTemplateId = normalizeTemplateId(session.hallTemplateId)
   const showFlow = isHallShowFlow(session)
   const isFloor = hallMode === 'floor'
+  const showHall3d = !isFloor && hallView === '3d' && mod3d !== false
+  const retryHall3d = () => {
+    if (mod3d === false) setMod3d(null)
+    setHallView('3d')
+  }
+  useEffect(() => {
+    if (isFloor || hallView !== '3d' || mod3d !== null) return
+    let on = true
+    import('./Station3DSheet').then(
+      (m) => on && setMod3d(m),
+      () => on && setMod3d(false),
+    )
+    return () => {
+      on = false
+    }
+  }, [isFloor, hallView, mod3d])
   const presetLabel = getPreset(activeTemplateId).label
 
   // Slice 45 C1: under the hall only the caption and the flow tip about the numbers.
@@ -608,6 +630,13 @@ export function HallBoard({
             </p>
           </div>
           <div className="hall-header-actions">
+            <span className="view3d-inline-actions" role="group" aria-label={UI.hallViewToggleAria}>
+              {(['3d', '2d'] as const).map((m) => (
+                <button key={m} type="button" className={`${hallView === m ? 'btn-primary' : 'btn-secondary'} hall-tap-target`} aria-pressed={hallView === m} onClick={() => (m === '3d' ? retryHall3d() : setHallView('2d'))}>
+                  {m === '3d' ? UI.hallView3d : UI.hallView2d}
+                </button>
+              ))}
+            </span>
             <button
               ref={stationsBtnRef}
               type="button"
@@ -660,7 +689,7 @@ export function HallBoard({
             )}
           </div>
           {/* Slice 45 B1: no layout picker; the row keeps the zoom − / + (Slice 43 place). */}
-          {zoomBar && <div className="hall-preset-row">{zoomBar}</div>}
+          {zoomBar && !showHall3d && <div className="hall-preset-row">{zoomBar}</div>}
           {missingSavedCompositionCount >= 1 && (
             <div className="hall-saknar-banner no-print">
               <p
@@ -695,7 +724,27 @@ export function HallBoard({
           } as CSSProperties
         }
       >
-        <HallCanvas
+        {showHall3d ? (
+          mod3d && !detailActivity && !composeOpen && !forradOpen ? (
+            <mod3d.Hall3DView
+              preset={getPreset(session.hallTemplateId)}
+              steps={hallSetupSteps(session)}
+              placements={session.hallPlacements ?? []}
+              showFlow={showFlow}
+              placeModeItemId={placeModeItemId}
+              selectedItemId={selectedItemId}
+              ui={UI}
+              v={SLICE_NUMBER}
+              onPlaceAt={placeAt}
+              onStationTap={openDetail}
+              onFailed={() => setMod3d(false)}
+            />
+          ) : (
+            <div className="view3d-inline">{!mod3d && <p className="view3d-inline-status" role="status">{UI.view3dLoading}</p>}</div>
+          )
+        ) : (
+          <>
+            <HallCanvas
           session={session}
           hallMode={hallMode}
           placeModeItemId={isFloor ? null : placeModeItemId}
@@ -720,6 +769,16 @@ export function HallBoard({
           onChipPointerDown={handleChipPointerDown}
           dragPreview={dragPreview}
         />
+            {!isFloor && hallView === '3d' && mod3d === false && (
+              <p className="muted view3d-inline-actions" role="status">
+                {UI.view3dFailed}{' '}
+                <button type="button" className="btn-secondary" onClick={retryHall3d}>
+                  {UI.view3dRetry}
+                </button>
+              </p>
+            )}
+          </>
+        )}
         <p className="hall-schematic-note">{UI.hallSchematicNote}</p>
         {step && (
           <section className="hall-station-list no-print">
@@ -878,6 +937,7 @@ export function HallBoard({
 
       {detailActivity && detailItem && (
         <ActivityDetail
+          key={detailActivity.id}
           activity={detailActivity}
           readOnly
           floor={isFloor}

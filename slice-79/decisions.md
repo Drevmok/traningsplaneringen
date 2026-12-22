@@ -1,7 +1,6 @@
 # Slice 79 — Beslut (A–F)
 
-**Status:** UTKAST — A–D behöver Christoffers beslut; E–F är tekniska rekommendationer.  
-Rekommenderat val markeras med **★**.
+**Status:** **LÅST (`A1 B1 C1 D1 E1 F1`)** — Christoffer låste A1, B1, C1, D1 (2026-12-22 09:56 CET); PO låste E1, F1.
 
 ---
 
@@ -47,4 +46,4 @@ Rekommenderat val markeras med **★**.
 
 ## Låsrad
 
-Om alla ★: «Ja, lås A1 B1 C1 D1 E1 F1».
+**Låst:** `A1 B1 C1 D1 E1 F1` (2026-12-22 09:56 CET).

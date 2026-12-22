@@ -1,15 +1,20 @@
-/** Slice 77 (D1) — one job at a time, in request order; finished images are cached per id; `release` when the queue runs dry. */
+/** Slice 77/79 (D1) — one job at a time, in request order; finished images are cached per id; pausable when a visible 3D view owns the WebGL slot. */
 export type ThumbCallback = (url: string | null) => void
 
-export function createThumbQueue(render: (id: string) => Promise<string | null>, release: () => void, yieldNext: () => Promise<void> = () => new Promise((r) => setTimeout(r, 0))) {
+export function createThumbQueue(
+  render: (id: string) => Promise<string | null>,
+  release: () => void,
+  yieldNext: () => Promise<void> = () => new Promise((r) => setTimeout(r, 0)),
+) {
   const cache = new Map<string, string>()
   const queue: { id: string; cbs: Set<ThumbCallback> }[] = []
   let current: { id: string; cbs: Set<ThumbCallback> } | null = null
   let running = false
+  let paused = false
 
   async function pump() {
     running = true
-    while (queue.length) {
+    while (!paused && queue.length) {
       current = queue.shift()!
       let url: string | null = null
       try {
@@ -17,11 +22,15 @@ export function createThumbQueue(render: (id: string) => Promise<string | null>,
       } catch {
         url = null
       }
-      if (url) cache.set(current.id, url)
       const job = current
       current = null
+      if (paused && !url) {
+        if (job.cbs.size) queue.unshift(job)
+        break
+      }
+      if (url) cache.set(job.id, url)
       for (const cb of job.cbs) cb(url)
-      await yieldNext()
+      if (!paused) await yieldNext()
     }
     running = false
     release()
@@ -29,6 +38,17 @@ export function createThumbQueue(render: (id: string) => Promise<string | null>,
 
   return {
     cache,
+    /** Pause queue and immediately release the hidden WebGL context so a visible 3D view is the only context. */
+    pause() {
+      paused = true
+      release()
+    },
+    /** Resume queued thumbnail jobs once no visible 3D view is mounted. */
+    resume() {
+      if (!paused) return
+      paused = false
+      if (queue.length && !running) void pump()
+    },
     /** Ask for one thumbnail; the returned function cancels a job that has not started. */
     request(id: string, cb: ThumbCallback): () => void {
       const hit = cache.get(id)
@@ -40,7 +60,7 @@ export function createThumbQueue(render: (id: string) => Promise<string | null>,
       if (!job) {
         job = { id, cbs: new Set() }
         queue.push(job)
-        if (!running) void pump()
+        if (!running && !paused) void pump()
       }
       job.cbs.add(cb)
       const mine = job

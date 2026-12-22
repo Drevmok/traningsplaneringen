@@ -116,8 +116,7 @@ export default function AdminArea({ onBack }: { onBack: () => void }) {
       </section>
 
       {open && (
-        <ActivityDetail
-          activity={open.activity}
+        <ActivityDetail key={open.activity.id} activity={open.activity}
           onClose={() => setOpenId(null)}
           covered={form !== null || arrangeId !== null}
           adminBadges={badges(open)}

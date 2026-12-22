@@ -61,6 +61,8 @@ interface Props {
   covered?: boolean
 }
 
+const EMPTY_SLOTS: StationEquipmentSlot[] = []
+
 export function ActivityDetail({
   activity,
   onAdd,
@@ -83,7 +85,7 @@ export function ActivityDetail({
   /** Slice 76 (A1/E1): the 3D box replaces the sketch (not in Golvklart). mod: null = chunk loading, false = chunk failed. At most one WebGL context: the box unmounts while `full` is open. */
   const [mod, setMod] = useState<typeof import('./Station3DSheet') | null | false>(null)
   const [full, setFull] = useState(false)
-  const [inlineFailed, setInlineFailed] = useState(false)
+  const [failedKey, setFailedKey] = useState<string | null>(null)
   const resetRef = useRef<() => void>(() => {})
 
   useBodyScrollLock(true)
@@ -115,10 +117,12 @@ export function ActivityDetail({
   const sketchSlots =
     stationEquipment !== undefined
       ? stationEquipment
-      : activity.defaultStationEquipment ?? []
+      : activity.defaultStationEquipment ?? EMPTY_SLOTS
   const show3d = showInline3d(floor, sketchSlots, !floor && hasPilotPiece(sketchSlots) && webglAvailable())
+  const slotKey = activity.id + JSON.stringify(sketchSlots)
+  const inlineFailed = failedKey === slotKey
   useEffect(() => {
-    if (!show3d) return
+    if (!show3d || mod !== null) return
     let on = true
     import('./Station3DSheet').then(
       (m) => on && setMod(m),
@@ -127,7 +131,7 @@ export function ActivityDetail({
     return () => {
       on = false
     }
-  }, [show3d])
+  }, [show3d, mod])
 
   return (
     <div
@@ -170,7 +174,7 @@ export function ActivityDetail({
         {show3d && mod !== false && !inlineFailed ? (
           <>
             {mod && !full && !covered ? (
-              <mod.InlineStation3D slots={sketchSlots} layout={layoutForStation(activity, stationEquipment)} ui={UI} v={SLICE_NUMBER} resetRef={resetRef} onFailed={() => setInlineFailed(true)} />
+              <mod.InlineStation3D slots={sketchSlots} layout={layoutForStation(activity, stationEquipment)} ui={UI} v={SLICE_NUMBER} resetRef={resetRef} onFailed={() => setFailedKey(slotKey)} />
             ) : (
               <div className="view3d-inline">{!mod && <p className="view3d-inline-status" role="status">{UI.view3dLoading}</p>}</div>
             )}
@@ -187,7 +191,12 @@ export function ActivityDetail({
         ) : (
           <>
             {sketchSlots.length > 0 && <StationSketch slots={sketchSlots} layout={layoutForStation(activity, stationEquipment)} />}
-            {show3d && <p className="muted" role="status">{UI.view3dFailed}</p>}
+            {show3d && (
+              <p className="muted view3d-inline-actions" role="status">
+                {UI.view3dFailed}
+                <button type="button" className="btn-secondary" onClick={() => { setFailedKey(null); if (mod === false) setMod(null) }}>{UI.view3dRetry}</button>
+              </p>
+            )}
           </>
         )}
 

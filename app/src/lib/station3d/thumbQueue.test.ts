@@ -51,4 +51,35 @@ describe('thumbQueue (Slice 77)', () => {
     for (let i = 0; i < 10; i++) await tick()
     assert.deepEqual(log, ['eq-bom'])
   })
+
+  it('Slice 79: pause immediately releases and stops new jobs; resume drains queued jobs', async () => {
+    const log: string[] = []
+    let released = 0
+    let paused = false
+    const q = createThumbQueue(
+      async (id) => {
+        if (paused) return null
+        log.push(id)
+        await tick()
+        return paused ? null : `blob:${id}`
+      },
+      () => released++,
+    )
+    const got: (string | null)[] = []
+    paused = true
+    q.pause()
+    assert.equal(released, 1)
+    q.request('eq-bom', (u) => got.push(u))
+    q.request('eq-plint', (u) => got.push(u))
+    for (let i = 0; i < 6; i++) await tick()
+    assert.deepEqual(log, [])
+    assert.deepEqual(got, [])
+
+    paused = false
+    q.resume()
+    for (let i = 0; i < 15; i++) await tick()
+    assert.deepEqual(log, ['eq-bom', 'eq-plint'])
+    assert.deepEqual(got, ['blob:eq-bom', 'blob:eq-plint'])
+    assert.ok(released >= 2)
+  })
 })

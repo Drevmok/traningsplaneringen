@@ -6,14 +6,17 @@ const TIMEOUT_MS = 10_000
 const cache = new Map<string, Promise<Object3D | null>>()
 
 /**
- * Slice 74 (E1) — fetch + GLTFLoader.parse, never GLTFLoader.load: on Pages a missing file is 404.html (HTML).
+ * Slice 74/79 — fetch + GLTFLoader.parse, never GLTFLoader.load: on Pages a missing file is 404.html (HTML).
  * Any failure (status, text/html, > 250 KB, no glTF magic, parse error, 10 s timeout) → null (grey box).
- * Cached per URL for the session; callers clone.
+ * Only successful loads stay cached so transient network failures recover on retry.
  */
 export function loadModel(url: string): Promise<Object3D | null> {
   let p = cache.get(url)
   if (!p) {
-    p = fetchModel(url)
+    p = fetchModel(url).then((m) => {
+      if (!m) cache.delete(url)
+      return m
+    })
     cache.set(url, p)
   }
   return p
