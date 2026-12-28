@@ -7,6 +7,8 @@ interface Props {
   eligibleSuggestedCount: number
   onClose: () => void
   onPointAtApplyAll: () => void
+  /** Slice 80 D1 — Delat pass: empty list shows only «Inga redskap summerade ännu.» */
+  readOnly?: boolean
 }
 
 /** Slice 15 — read-only pass-wide Förrådslista bottom sheet. Slice 24 soft empty path. */
@@ -15,6 +17,7 @@ export function ForradslistaSheet({
   eligibleSuggestedCount,
   onClose,
   onPointAtApplyAll,
+  readOnly = false,
 }: Props) {
   useBodyScrollLock(true)
 
@@ -52,7 +55,7 @@ export function ForradslistaSheet({
         {empty ? (
           <div className="forradslista-empty">
             <p>{UI.forradslistaEmpty}</p>
-            {showSoftPath ? (
+            {readOnly ? null : showSoftPath ? (
               <>
                 <p className="muted">{UI.forradslistaEmptySoftHint}</p>
                 <button

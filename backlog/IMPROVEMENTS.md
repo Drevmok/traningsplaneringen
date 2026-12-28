@@ -19,29 +19,29 @@ Statuses: `Proposed` · `Approved` · `Locked` · `In flight` · `Declined` · `
 
 ## Proposed
 
-Scout outside sweep 2026-11 #1–#3 are **Shipped** (Slices 61–63). **Stationer 17 nov 2026** S1–S2 are **Shipped** as Slice 64 (main `6698a63`, PR #72). S3 is **Shipped** as Slice 65 (main `d347892`, PR #73). Slice 66 (the two Slice 65 QM findings) is **Shipped** (main `329a259`, PR #74). S6 is **Shipped** as Slice 67 (main `0f3be79`, PR #75). S9 is **Shipped** as Slice 68 (main `83965f7`, PR #76 + hotfix #77). S4 is **Shipped** as Slice 69 (main `68a8fe2`, PR #78). Slice 70 is **Shipped** (main `aac95db`, PR #79). Slice 71 is **Shipped** (main `74d4cf7`, PR #80). S5 is **Shipped** as Slice 72 (PR #81, `5f02ecc`, live 2026-12-04). Slice 73 (Scout 2026-12 idé 1) is **Shipped** (PR #84, `7ec4cb8`, live 2026-12-12). S8 is **Shipped** as Slice 74 (3D-pilot, 4 redskap; PR #86, `e8827ff`). Slice 75 (S8 fortsättning: alla 15 3D-modeller) is **Shipped** (PR #87, `0716cd4`, live 2026-12-13). **Slice 76** (inbäddad 3D-vy i stationsdetaljen, S8 fortsättning) is **Shipped** (PR #89, `2f5e3c1`), the Slice 76 fix (M1+M2) is **Shipped** (PR #90, `d341384`, live 2026-12-13), **Slice 77** (3D-miniatyr per redskap) is **Shipped** (PR #92, `2844096`, live 2026-12-15; gamla docs-PR #91 stängd), and **Slice 78** (stationsredigerare i adminläge) is **Shipped** (PR #94, `ea8f30f`, live 2026-12-21; gamla docs-PR #93 stängd). Open item is S7 below.
+Scout outside sweep 2026-11 #1–#3 are **Shipped** (Slices 61–63). **Stationer 17 nov 2026** S1–S2 are **Shipped** as Slice 64 (main `6698a63`, PR #72). S3 is **Shipped** as Slice 65 (main `d347892`, PR #73). Slice 66 (the two Slice 65 QM findings) is **Shipped** (main `329a259`, PR #74). S6 is **Shipped** as Slice 67 (main `0f3be79`, PR #75). S9 is **Shipped** as Slice 68 (main `83965f7`, PR #76 + hotfix #77). S4 is **Shipped** as Slice 69 (main `68a8fe2`, PR #78). Slice 70 is **Shipped** (main `aac95db`, PR #79). Slice 71 is **Shipped** (main `74d4cf7`, PR #80). S5 is **Shipped** as Slice 72 (PR #81, `5f02ecc`, live 2026-12-04). Slice 73 (Scout 2026-12 idé 1) is **Shipped** (PR #84, `7ec4cb8`, live 2026-12-12). S8 is **Shipped** as Slice 74 (3D-pilot, 4 redskap; PR #86, `e8827ff`). Slice 75 (S8 fortsättning: alla 15 3D-modeller) is **Shipped** (PR #87, `0716cd4`, live 2026-12-13). **Slice 76** (inbäddad 3D-vy i stationsdetaljen, S8 fortsättning) is **Shipped** (PR #89, `2f5e3c1`), the Slice 76 fix (M1+M2) is **Shipped** (PR #90, `d341384`, live 2026-12-13), **Slice 77** (3D-miniatyr per redskap) is **Shipped** (PR #92, `2844096`, live 2026-12-15; gamla docs-PR #91 stängd), **Slice 78** (stationsredigerare i adminläge) is **Shipped** (PR #94, `ea8f30f`, live 2026-12-21; gamla docs-PR #93 stängd), and **Slice 79** (Hallöversikt helt i 3D + 3D-laddningsfix) is **Shipped** (PR #96, `c787532`, live 2026-12-22; gamla docs-PR #95 stängd). Open items are the four Approved 2026-12-28 10:24 (see Approved).
 
-### Scout outside sweep 2026-12 (similar apps + unmet demand) — idé 1 **Shipped** (Slice 73, PR #84, `7ec4cb8`); övriga **Proposed**
+### Scout outside sweep 2026-12 (similar apps + unmet demand) — idé 1 **Shipped** (Slice 73, PR #84, `7ec4cb8`); #2, #3 och B1 **Approved 2026-12-28 10:24**
 
-Monthly outside sweep 2026-12-07, live Slice 72 @ `5f02ecc`. Scout draft on box: `scout-drafts/2026-12-monthly-sweep.md` (not in repo). Idé 1 är **Shipped** som Slice 73 (se Shipped nedan). Kvar som **Proposed**, inte beslutade av Christoffer: **#2** Golvklart och Förrådslista från Delat pass (Effort S) · **#3** Erfaren-varning + Lättare på delat pass (Effort S) · **B1** «Ny vecka» direkt på startsidan (Effort S).
+Monthly outside sweep 2026-12-07, live Slice 72 @ `5f02ecc`. Scout draft on box: `scout-drafts/2026-12-monthly-sweep.md` (not in repo). Idé 1 är **Shipped** som Slice 73 (se Shipped nedan). **#2** Golvklart och Förrådslista från Delat pass (Effort S), **#3** Erfaren-varning + Lättare på delat pass (Effort S) och **B1** «Ny vecka» direkt på startsidan (Effort S) är **Approved 2026-12-28 10:24** (Christoffer, via PO) och flyttade till **Approved** nedan.
 
 ### Stationer 17 nov 2026 (PO-genomgång) — visual stations for new leaders
 
 **Source:** PO-genomgång 2026-11-17, plus Christoffer 2026-11-20 (S3 was Approved as Slice 65, now Shipped; S9 Proposed), 2026-11-22 (Slice 66 Approved, now Shipped), 2026-11-23 (S6 Approved as Slice 67, now Shipped), 2026-11-25 (S9 Approved as Slice 68, now Shipped), 2026-11-28 (S4 Approved as Slice 69, now Shipped) and 2026-12-01 (Slice 70 and 71 Approved, now Shipped) and 2026-12-04 (S5 Approved as Slice 72, now Shipped). Numbered **S1–S9** so they do not collide with Scout outside sweep 2026-11 #1–#3 (already Shipped). Goal: new leaders should understand the stations visually and be able to set up the hall.
 
-S1 and S2 are **Shipped** as **Slice 64** (main `6698a63`, PR #72; pack `slice-64/`). S3 is **Shipped** as **Slice 65** (main `d347892`, PR #73; pack `slice-65/`). The two Slice 65 QM findings are **Shipped** as **Slice 66** (main `329a259`, PR #74; pack `slice-66/`). S6 is **Shipped** as **Slice 67** (main `0f3be79`, PR #75, 2026-11-24; pack `slice-67/`). S9 is **Shipped** as **Slice 68** (PR #76, merge `80b0fb9`, 2026-11-25; hotfix PR #77, main `83965f7`, 2026-11-26; pack `slice-68/`). S4 is **Shipped** as **Slice 69** (PR #78, main `68a8fe2`, 2026-11-28; pack `slice-69/`). Slice 70 is **Shipped** as **Slice 70** (PR #79, main `aac95db`, 2026-12-01; pack `slice-70/`). Slice 71 is **Shipped** as **Slice 71** (PR #80, main `74d4cf7`, 2026-12-01; pack `slice-71/`). S5 is **Shipped** as **Slice 72** (PR #81, main `5f02ecc`, live 2026-12-04; pack `slice-72/`). S8 is **Shipped** as **Slice 74** (PR #86, main `e8827ff`; pack `slice-74/`). **Slice 75** = alla 15 3D-modeller (S8 fortsättning) is **Shipped** (PR #87, main `0716cd4`, live 2026-12-13). **Slice 76** = inbäddad 3D-vy i stationsdetaljen, **Shipped** (PR #89, `2f5e3c1`; fix M1+M2 PR #90, `d341384`, live 2026-12-13; pack `slice-76/`). S7 stays **Proposed**.
+S1 and S2 are **Shipped** as **Slice 64** (main `6698a63`, PR #72; pack `slice-64/`). S3 is **Shipped** as **Slice 65** (main `d347892`, PR #73; pack `slice-65/`). The two Slice 65 QM findings are **Shipped** as **Slice 66** (main `329a259`, PR #74; pack `slice-66/`). S6 is **Shipped** as **Slice 67** (main `0f3be79`, PR #75, 2026-11-24; pack `slice-67/`). S9 is **Shipped** as **Slice 68** (PR #76, merge `80b0fb9`, 2026-11-25; hotfix PR #77, main `83965f7`, 2026-11-26; pack `slice-68/`). S4 is **Shipped** as **Slice 69** (PR #78, main `68a8fe2`, 2026-11-28; pack `slice-69/`). Slice 70 is **Shipped** as **Slice 70** (PR #79, main `aac95db`, 2026-12-01; pack `slice-70/`). Slice 71 is **Shipped** as **Slice 71** (PR #80, main `74d4cf7`, 2026-12-01; pack `slice-71/`). S5 is **Shipped** as **Slice 72** (PR #81, main `5f02ecc`, live 2026-12-04; pack `slice-72/`). S8 is **Shipped** as **Slice 74** (PR #86, main `e8827ff`; pack `slice-74/`). **Slice 75** = alla 15 3D-modeller (S8 fortsättning) is **Shipped** (PR #87, main `0716cd4`, live 2026-12-13). **Slice 76** = inbäddad 3D-vy i stationsdetaljen, **Shipped** (PR #89, `2f5e3c1`; fix M1+M2 PR #90, `d341384`, live 2026-12-13; pack `slice-76/`). S7 is **Approved 2026-12-28 10:24** (Christoffer, via PO; see Approved).
 
 **Overlap (these stay Parked — see the Parked table):** S1 is not the parked «Kör passet — redskap line»; S4 (Slice 69) is also not that redskap *text* line. S2 is not the parked canvas equipment-count badge; S3 / S5 / S8 do not lift hall-CAD (separate equipment pins; one marker per station stays locked). S9 (Slice 68, Shipped) does not revive Slice 47's removed «Vad finns i hallen ikväll?» or the library filter, and it does not lift the parked custom redskap catalog or the parked Förrådslista station breakdown.
 
 S5 is **Shipped** as **Slice 72** (PR #81, main `5f02ecc`, live 2026-12-04; pack `slice-72/`). Full text under **Shipped**.
 
-#### S7. Rotationsklocka med grupper — Effort **L** — **Proposed**
+#### S7. Rotationsklocka med grupper — Effort **L** — **Approved 2026-12-28 10:24** (Christoffer, via PO)
 
 - **Title:** A station rotation clock with groups (and «två varv» / switch calls) so the leader can run rotations from the phone.
 - **Coach benefit:** Mixed groups moving together get a clear «switch» without a separate timer app.
 - **Evidence / history:** Scout outside sweep 2026-10 listed this under **Dropped for simplicity / locks** (needs a group/varv model and settings; Kör passet already covers the core «call the switch» via the step clock). Sources then: [TPT Station Rotation Timer](https://www.teacherspayteachers.com/Product/Station-Rotation-Timer-Group-Maker-Editable-Station-Signs-Center-Rotation-17131354), [Gymnastikförbundet cirkelträning](https://www.gymnastik.se/verksamheter/starta-upp-verksamhet/starta-upp-truppgymnastik-65-/lektionsforslag). Christoffer asked on 2026-11-17 to put it in the backlog anyway.
 - **Effort:** L; may need SQL if groups/rosters are stored.
-- **Simplicity check:** Heavy — new model, likely settings. Keep Proposed, not Approved, until the group model is scoped.
+- **Simplicity check:** Heavy — new model, likely settings. Was kept Proposed until the group model is scoped; now **Approved 2026-12-28 10:24** (Christoffer, via PO). Group model still needs scoping before a pack.
 - **Standing lock?** Roster / accounts stay parked. A clock without accounts is still a large UX add.
 - **Suggested slice shape:** Later, only after a scoped group/varv model and Christoffer's yes on size and any SQL.
 
@@ -261,9 +261,19 @@ Ordning:
 
 1. **(a) Slice 77 — 3D-bild per enskilt redskap** — **Shipped** (PR #92, `2844096`, live 2026-12-15; gamla docs-PR #91 stängd). Pack: `slice-77/`. Ingen SQL.
 2. **(b) Slice 78 — Stationsredigerare i adminläge** — arrangera om redskapen i en station enkelt — **Shipped** (PR #94, `ea8f30f`, live 2026-12-21; gamla docs-PR #93 stängd). Pack: `slice-78/`. Ingen SQL.
-3. **(c) Slice 79 — Hallöversikt helt i 3D** — se hela planeringen i detalj från en översiktsbild och flytta stationer därifrån (+ smal fix för 3D-laddningsfelet) — **Approved**, nästa slice. Pack: `slice-79/` (UTKAST). Ingen SQL. Ett märke per station gäller fortsatt för 2D/Golvklart/utskrift; exakta hallmått förblir Parked.
+3. **(c) Slice 79 — Hallöversikt helt i 3D** — se hela planeringen i detalj från en översiktsbild och flytta stationer därifrån (+ smal fix för 3D-laddningsfelet) — **Shipped** (PR #96, `c787532`, live 2026-12-22; gamla docs-PR #95 stängd). Pack: `slice-79/`. Ingen SQL. Ett märke per station gäller fortsatt för 2D/Golvklart/utskrift; exakta hallmått förblir Parked.
 
 Exakta hallmått för verkliga proportioner: **Parked** (se Parked).
+
+### Nästa slices — **Approved 2026-12-28 10:24** (Christoffer, via PO)
+
+Fyra poster godkända 2026-12-28 10:24 (Christoffer, via PO). Inget ordagrant citat följde med kortet. Ordning:
+
+1. **#2 Golvklart och Förrådslista från Delat pass** (Effort S) — **Approved**, nästa slice = **Slice 80**. Pack: `slice-80/` (UTKAST). Ingen SQL. Scout outside sweep 2026-12.
+2. **#3 Erfaren-varning + «Lättare» på Delat pass** (Effort S) — **Approved**. Scout outside sweep 2026-12.
+3. **B1 «Ny vecka» direkt på startsidan** (Effort S) — **Approved**. Scout outside sweep 2026-12, del B. Obs: Scout flaggade att Slice 46 gjorde «Planera pass» till startsidans enda startknapp.
+4. **S7 Rotationsklocka med grupper** (Effort L) — **Approved**. Stationer 17 nov 2026. Kan behöva SQL om grupper sparas; gruppmodell behöver avgränsas före pack.
+
 
 ### Scout outside sweep 2026-11 (similar apps + unmet demand) — **Approved 2026-11-02** · all three **Shipped**
 
@@ -316,7 +326,7 @@ The two Slice 65 QM findings were **Approved 2026-11-22** and are now **Shipped*
 
 **Slice 71** was **Approved 2026-12-01 06:14** (Christoffer, «Godkänn QM-anmärkningarna från Slice 68») and is now **Shipped** as **Slice 71** (PR #80, merge `74d4cf7`, 2026-12-01; pack `slice-71/`). Full write-up under **Shipped**.
 
-**S5** was **Approved 2026-12-01 06:14** (Christoffer, «Godkänn S5 Ovanifrån-mini») and is now **Shipped** as **Slice 72** (PR #81, merge `5f02ecc`, live 2026-12-04; pack `slice-72/`). Full write-up under **Shipped**. **S8** is **Shipped** as **Slice 74** (PR #86, `e8827ff`; see S8). Slice 75 (alla 15 3D-modeller) is **Shipped** (PR #87, `0716cd4`). **Slice 76** (inbäddad 3D i stationsdetaljen) is **Shipped** (PR #89, `2f5e3c1`; fix M1+M2 PR #90, `d341384`). S7 stays **Proposed**.
+**S5** was **Approved 2026-12-01 06:14** (Christoffer, «Godkänn S5 Ovanifrån-mini») and is now **Shipped** as **Slice 72** (PR #81, merge `5f02ecc`, live 2026-12-04; pack `slice-72/`). Full write-up under **Shipped**. **S8** is **Shipped** as **Slice 74** (PR #86, `e8827ff`; see S8). Slice 75 (alla 15 3D-modeller) is **Shipped** (PR #87, `0716cd4`). **Slice 76** (inbäddad 3D i stationsdetaljen) is **Shipped** (PR #89, `2f5e3c1`; fix M1+M2 PR #90, `d341384`). S7 is **Approved 2026-12-28 10:24** (Christoffer, via PO; see Approved).
 
 **S8** was **Approved 2026-12-12 21:50** (Christoffer, via PO, «Kör på med essa data idag, så släpper 3D senare och godkänn storlek och kör på nu.») as **Slice 74**, 3D-pilot för stationsbild (pack `slice-74/`), now **Shipped** (PR #86, main `e8827ff`). See S8 above. Fortsättning: **Slice 75** (alla 15 `.glb`) **Shipped** (PR #87, `0716cd4`, live 2026-12-13); **Slice 76** (inbäddad 3D-vy i stationsdetaljen) **Shipped** (PR #89, `2f5e3c1`; fix M1+M2 PR #90, `d341384`, live 2026-12-13).
 
@@ -403,6 +413,7 @@ _(none yet)_
 
 | Idea | Slice | Notes |
 |---|---|---|
+| Hallöversikt helt i 3D + 3D-laddningsfix | 79 | **Shipped** · PR #96 · merge `c787532`, live 2026-12-22 (gamla docs-PR #95 stängd). Pack `slice-79/`. Ingen SQL. Footer «Slice 79». |
 | Stationsredigerare i adminläge | 78 | **Shipped** · PR #94 · merge `ea8f30f`, live 2026-12-21 (gamla docs-PR #93 stängd). Pack `slice-78/`. Ingen SQL. Baslinje på `ea8f30f`: ingång 156,95 kB Vite gzip (155 193 B gz6), 3D-chunk 165,23 kB Vite gzip (163 197 B gz6), 383/0 tester. Footer «Slice 78». |
 | 3D-miniatyr per redskap i stationsbyggaren | 77 | **Shipped** · PR #92 · merge `2844096`, live 2026-12-15 (gamla docs-PR #91 stängd). Pack `slice-77/`. LÅST A1 B1 C1 D1 E1 F1 (Christoffer valde A1/B1 2026-12-15; C1–F1 ★ via PO). Ingen SQL. Ingång 154 866 B gzip, 3D-chunk 159 505 B gzip. Footer «Slice 77». |
 | Slice 76-fix (M1+M2): skrollbar detaljmodal på desktop + smokes för 3D-vy | 76-fix | **Shipped** · PR #90 · merge `d341384`, live 2026-12-13 (PO). Ingen SQL. |

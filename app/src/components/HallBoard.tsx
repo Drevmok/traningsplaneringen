@@ -89,6 +89,8 @@ interface Props {
   onEnterGolvklart?: () => void
   /** Slice 53 A1: same quiet «Sparat» / «Inte sparat» as Passbyggaren. */
   saveStatus?: SaveStatus
+  /** Slice 80 D1 — Golvklart opened from Delat pass: read-only, never writes the draft. */
+  sharedGuest?: boolean
 }
 
 export function HallBoard({
@@ -100,6 +102,7 @@ export function HallBoard({
   initialFloor = false,
   onEnterGolvklart,
   saveStatus = 'idle',
+  sharedGuest = false,
 }: Props) {
   const [hallMode, setHallMode] = useState<HallMode>(
     initialFloor ? 'floor' : 'edit',
@@ -197,6 +200,7 @@ export function HallBoard({
 
   // Silent prune of non-Teknik / missing placements when Hallöversikt is open.
   useEffect(() => {
+    if (sharedGuest) return
     const pruned = pruneHallPlacements(session)
     if (pruned !== session) {
       onChange(pruned)
@@ -397,6 +401,10 @@ export function HallBoard({
   function exitFloor() {
     setBuild(null)
     setTrayCollapsed(true)
+    if (sharedGuest) {
+      onBack()
+      return
+    }
     setHallMode('edit')
   }
 
@@ -480,7 +488,7 @@ export function HallBoard({
     pointAtApplyAll(UI.forradslistaPointApplyAllToast)
   }
 
-  if (itemCount === 0) {
+  if (itemCount === 0 && !sharedGuest) {
     return (
       <div className="hall-board">
         <header className="hall-header">
@@ -499,7 +507,7 @@ export function HallBoard({
     )
   }
 
-  if (noStations) {
+  if (noStations && !sharedGuest) {
     return (
       <div className="hall-board">
         <header className="hall-header">
@@ -943,17 +951,17 @@ export function HallBoard({
           readOnly
           floor={isFloor}
           onClose={closeDetail}
-          tips={tips}
-          onDismissTip={onDismissTip}
+          tips={sharedGuest ? undefined : tips}
+          onDismissTip={sharedGuest ? undefined : onDismissTip}
           showStationEquipment
           stationEquipment={detailItem.stationEquipment}
-          onEditEquipment={() => setComposeOpen(true)}
-          onUseSuggestedEquipment={handleUseSuggested}
+          onEditEquipment={sharedGuest ? undefined : () => setComposeOpen(true)}
+          onUseSuggestedEquipment={sharedGuest ? undefined : handleUseSuggested}
           covered={composeOpen}
         />
       )}
 
-      {composeOpen && detailActivity && detailItem && (
+      {composeOpen && detailActivity && detailItem && !sharedGuest && (
         <StationComposeSheet
           activityTitle={detailActivity.title}
           initialSlots={
@@ -972,6 +980,7 @@ export function HallBoard({
           eligibleSuggestedCount={eligibleSuggestedCount}
           onClose={() => setForradOpen(false)}
           onPointAtApplyAll={pointAtApplyAllFromForrad}
+          readOnly={sharedGuest}
         />
       )}
 
