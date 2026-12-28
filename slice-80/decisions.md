@@ -1,6 +1,6 @@
 # Slice 80 — Beslut (A–F)
 
-**Status:** **UTKAST** — inte låst. Christoffer låser via PO innan Byggare Bob får byggkort.  
+**Status:** **LÅST** `A1 B1 C1 D1 E1 F1` — A1 och B1 låsta av Christoffer 2026-12-28 10:36 (via PO); C1, D1, E1 och F1 låsta av PO.  
 **Bas:** main @ `c787532` (Slice 79).
 
 ## Vilka val behöver Christoffer?

@@ -13,6 +13,11 @@ import { HandoverCard } from './HandoverCard'
 import { PassPrint } from './PassPrint'
 import { ReplaceDraftConfirm } from './ReplaceDraftConfirm'
 import { enterPresentation } from '../lib/presentation'
+import { aggregateStationEquipment } from '../data/equipmentPieces'
+import { listSessionItems } from '../lib/hall'
+import { loadCoachTips } from '../lib/coachTips'
+import { HallBoard } from './HallBoard'
+import { ForradslistaSheet } from './ForradslistaSheet'
 
 interface Props {
   session: Session
@@ -23,6 +28,9 @@ interface Props {
 export function SharePass({ session, onSave, onRun }: Props) {
   const cards = stationCards(session)
   const [pendingRun, setPendingRun] = useState<boolean | null>(null)
+  /** Slice 80 C1 — Golvklart / Förrådslista as component state; `#dela=` stays untouched. */
+  const [guestView, setGuestView] = useState<'none' | 'floor' | 'forrad'>('none')
+  const [guestTips] = useState(() => loadCoachTips())
 
   const pp = usePassPrint()
 
@@ -33,6 +41,20 @@ export function SharePass({ session, onSave, onRun }: Props) {
   function askSave(run: boolean) {
     if (hasDraft()) setPendingRun(run)
     else onSave(run)
+  }
+
+  if (guestView === 'floor') {
+    return (
+      <HallBoard
+        sharedGuest
+        initialFloor
+        session={session}
+        onChange={() => {}}
+        onBack={() => setGuestView('none')}
+        tips={guestTips}
+        onDismissTip={() => {}}
+      />
+    )
   }
 
   return (
@@ -74,6 +96,17 @@ export function SharePass({ session, onSave, onRun }: Props) {
           {UI.exportPrintPass}
         </button>
         {pp.stalled && <p className="muted" role="status">{UI.printStalled}</p>}
+        <button type="button" className="btn-secondary" onClick={() => setGuestView('floor')}>
+          {UI.hallFloorReady}
+        </button>
+        <button
+          type="button"
+          className="btn-secondary"
+          aria-label={UI.forradslistaOpenAria}
+          onClick={() => setGuestView('forrad')}
+        >
+          {UI.forradslistaOpen}
+        </button>
         <button type="button" className="btn-text" onClick={leave}>
           {UI.shareExit}
         </button>
@@ -130,6 +163,15 @@ export function SharePass({ session, onSave, onRun }: Props) {
             setPendingRun(null)
             onSave(run)
           }}
+        />
+      )}
+      {guestView === 'forrad' && (
+        <ForradslistaSheet
+          readOnly
+          rows={aggregateStationEquipment(listSessionItems(session))}
+          eligibleSuggestedCount={0}
+          onClose={() => setGuestView('none')}
+          onPointAtApplyAll={() => {}}
         />
       )}
       {pp.armed && createPortal(<PassPrint session={session} />, document.body)}
