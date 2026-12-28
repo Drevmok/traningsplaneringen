@@ -137,7 +137,8 @@ await attempt('SharePass', async () => {
   const btns = (await p.locator('.share-actions button:visible').allInnerTexts()).map((x) => x.trim())
   await shot(p, '05_delat_pass')
   check('AC5', 'link opens Delat pass with the same title and blocks', t.includes('Pass från en annan enhet.') && t.includes('Nybörjare') && t.includes('Teknik'))
-  check('AC10', 'Delat pass actions: Kör passet · Spara och kör · Spara på den här enheten · Skriv ut passet · Till planeringen', JSON.stringify(btns) === JSON.stringify(['Kör passet', 'Spara och kör', 'Spara på den här enheten', 'Skriv ut passet', 'Till planeringen']), btns.join('|'))
+  // Slice 80 M1 (A1): Delat pass may also show «Golvklart» · «Förrådslista» after «Skriv ut passet»; main without them still passes.
+  check('AC10', 'Delat pass actions: Kör passet · Spara och kör · Spara på den här enheten · Skriv ut passet · [Golvklart · Förrådslista (Slice 80 A1)] · Till planeringen', [JSON.stringify(['Kör passet', 'Spara och kör', 'Spara på den här enheten', 'Skriv ut passet', 'Till planeringen']), JSON.stringify(['Kör passet', 'Spara och kör', 'Spara på den här enheten', 'Skriv ut passet', 'Golvklart', 'Förrådslista', 'Till planeringen'])].includes(JSON.stringify(btns)), btns.join('|'))
   await p.getByRole('button', { name: 'Skriv ut passet' }).click(); await p.waitForTimeout(600)
   const r = await pdfCheck(p, 'delat_pass')
   check('AC17-share', 'print from Delat pass = same pages as from Dela', r.pages === measure.webkitPages && r.text.includes('Se upp för.'), `pages=${r.pages} vs ${measure.webkitPages}`)
