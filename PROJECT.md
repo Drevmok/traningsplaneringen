@@ -6,6 +6,11 @@ Projektets enda källa för projektspecifika detaljer. De delade botarna (Builde
 
 Planerare för svenska gymnastiktränare: bygg ett pass, placera stationer i hallen, kör passet. Live: https://drevmok.github.io/traningsplaneringen/
 
+- **Målgrupp:** alla tränare i VGF.
+- **Mål om ett halvår:** en ny ledare planerar och ställer upp ett pass på under 10 min.
+- **Inloggning eller föreningskonton** är okej som riktning på sikt. En konkret lösning för auth, kostnad eller data läggs som förslag till Christoffer innan något byggs.
+- **Nästa fokus** efter #3, B1 och S7: mer 3D och hallvy.
+
 **Enkelhet är kärnprincipen** och filtret för varje tillägg: gör det det snabbare eller lättare för en ny tränare att planera ett pass? Ersätt eller korta ett steg hellre än att lägga till ett.
 
 ## Teknik
