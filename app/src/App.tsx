@@ -220,9 +220,9 @@ export default function App() {
     setRunSession(session)
   }
 
-  function openRunFromShare() {
-    if (!shared || countSessionItems(shared) < 1) return
-    setRunSession(shared)
+  function openRunFromShare(from: Session) {
+    if (!shared || countSessionItems(from) < 1) return
+    setRunSession(from)
   }
 
   function handleShowTipsAgain(): 'restored' | 'already' {
@@ -268,9 +268,9 @@ export default function App() {
     if (window.location.hash) window.location.hash = ''
   }
 
-  function saveShared(run: boolean) {
+  function saveShared(run: boolean, from: Session) {
     if (!shared) return
-    const adopted = adoptAsDraft(shared)
+    const adopted = adoptAsDraft(from)
     const floor = run && countPlaceableItems(adopted) > 0
     patchTips((prev) =>
       floor

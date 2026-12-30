@@ -51,6 +51,37 @@
   margin: 2px 0;
 }
 
+/* Slice 81 A1 — «Erfaren ledare» block on Delat pass, above the button row. */
+.share-experienced {
+  margin: 0 0 16px;
+  padding: 10px 12px;
+  border: 1px solid #e7e5e4;
+  border-radius: 10px;
+}
+
+.share-experienced h2 {
+  margin: 0 0 4px;
+  font-size: 1rem;
+}
+
+.share-experienced ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.share-experienced li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 2px 0;
+}
+
+.share-experienced button {
+  min-height: 44px;
+}
+
 textarea.export-url {
   font-size: 16px;
 }
