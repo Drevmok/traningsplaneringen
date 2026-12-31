@@ -11,7 +11,7 @@ import heroUrl from '../assets/home-hero.jpg'
 import { HomeWizard, type PlanResult } from './HomeWizard'
 import { ReplaceDraftConfirm } from './ReplaceDraftConfirm'
 import { NewWeekConfirm } from './NewWeekConfirm'
-import { markNewWeekCopy } from './SessionBuilder'
+import { markNewWeekCopy } from '../lib/newWeekCopy'
 
 interface Props {
   onContinue: () => void

@@ -87,8 +87,8 @@ await attempt('AC2', async () => {
   await home(p, BR, { [DRAFT]: draftLS })
   const btns = await p.locator('.home button').evaluateAll((bs) => bs.filter((b) => b.offsetParent && !b.closest('.home-foot-rows')).map((b) => [b.innerText.replace(/\s+/g, ' ').trim(), Math.round(b.getBoundingClientRect().height)]))
   const i = (re) => btns.findIndex(([t]) => re.test(t))
-  const order = i(/^Fortsätt passet/) === 0 && i(/^Planera pass$/) === 1 && i(/^Rensa passet/) === 2
-  check('AC2', 'with draft: Fortsätt passet (title · min) → Planera pass → Rensa passet, each ≥ 44 px', order && /·.*min/.test(btns[0][0]) && btns.slice(0, 3).every(([, h]) => h >= 44), JSON.stringify(btns))
+  const order = i(/^Fortsätt passet/) === 0 && i(/^Planera pass$/) === 1 && i(/^Ny vecka$/) === 2 && i(/^Rensa passet/) === 3
+  check('AC2', 'with draft: Fortsätt passet (title · min) → Planera pass → Ny vecka → Rensa passet, each ≥ 44 px', order && /·.*min/.test(btns[0][0]) && btns.slice(0, 4).every(([, h]) => h >= 44), JSON.stringify(btns))
   const h = await docH(p); const adm = await rect(p, '.footer-admin-login'), upd = await rect(p, '.footer-update')
   await shot(p, '03_home_draft')
   check('AC3-draft', 'with draft: doc height ≤ 844; Uppdatera appen + Logga in som admin on screen', h <= 844 && adm.bottom <= 844 && upd.bottom <= 844, `h=${h} adm=${adm.bottom}`)
