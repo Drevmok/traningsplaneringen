@@ -8,6 +8,7 @@ import {
   type CoachTipsStateV1,
 } from '../lib/coachTips'
 import { countSessionItems } from '../lib/hall'
+import { clearNewWeekCopy, isNewWeekCopy, markNewWeekCopy } from '../lib/newWeekCopy'
 import { coachStationCount, isFreshPass, markFresh } from '../lib/freshPass'
 import { autoPlaceItems } from '../lib/hallSuggest'
 import { restoreDraft, trySaveDraft } from '../lib/autosave'
@@ -66,9 +67,6 @@ type Toast = CarriedToast
 const samePass = (a: Session, b: Session) => JSON.stringify(a) === JSON.stringify(b)
 /** Slice 39: pass ids that already got the «kunde inte sparas» toast (once per pass). */
 const failToasted = new Set<string>()
-/** Slice 63: id of the copy Ny vecka just made, while «Gör Teknik ett steg svårare» is still offered. */
-let stepWeekId: string | null = null
-
 const ClubPublishDialog = lazy(() => import('./AdminDetailPanel').then((m) => ({ default: m.ClubPublishDialog })))
 const AdminDetailPanel = lazy(() => import('./AdminDetailPanel').then((m) => ({ default: m.AdminDetailPanel })))
 const AdminArrangeSheet = lazy(() => import('./AdminBankForm').then((m) => ({ default: m.AdminArrangeSheet })))
@@ -121,7 +119,7 @@ export function SessionBuilder({
     return carry.toast
   })
   // Slice 63: «Gör Teknik ett steg svårare» lives on the copy Ny vecka just made (survives the remount).
-  const [stepOpen, setStepOpen] = useState(() => stepWeekId === session.id)
+  const [stepOpen, setStepOpen] = useState(() => isNewWeekCopy(session.id))
   const stepped = useRef<Session | null>(null)
   const [toastHeld, setToastHeld] = useState(false)
   const undoBtn = useRef<HTMLButtonElement>(null)
@@ -228,7 +226,7 @@ export function SessionBuilder({
     }
     const saved = restoreDraft(u.before)
     if (u.after === stepped.current) {
-      stepWeekId = u.before.id
+      markNewWeekCopy(u.before.id)
       setStepOpen(true)
     }
     setSelectedBlockId(u.blockId ?? u.before.blocks[0]?.id ?? null)
@@ -312,7 +310,7 @@ export function SessionBuilder({
   function handleNewWeek() {
     const started = startNewWeek(session)
     saveDraft(started.session)
-    stepWeekId = started.session.id
+    markNewWeekCopy(started.session.id)
     setShowNewWeek(false)
     onChange(started.session)
   }
@@ -600,7 +598,7 @@ export function SessionBuilder({
               onClick={() => {
                 const after = stepTeknikHarder(session, getActivityById)
                 stepped.current = after
-                stepWeekId = null
+                clearNewWeekCopy()
                 setStepOpen(false)
                 armUndo(after, session.blocks.find((b) => b.type === 'techniques')?.id ?? null)
                 onChange(after)

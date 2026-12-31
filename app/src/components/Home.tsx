@@ -1,6 +1,8 @@
 import { useRef, useState, type ReactNode } from 'react'
 import { UI } from '../data/blockMeta'
-import { loadDraft, clearDraft } from '../lib/session'
+import { loadDraft, clearDraft, saveDraft } from '../lib/session'
+import { countSessionItems } from '../lib/hall'
+import { startNewWeek } from '../lib/savedTemplates'
 import { useBodyScrollLock } from '../lib/bodyScrollLock'
 import { sessionFromTransfer } from '../lib/sharePass'
 import { isExerciseFile } from '../lib/exerciseFile'
@@ -8,26 +10,40 @@ import type { Session } from '../types'
 import heroUrl from '../assets/home-hero.jpg'
 import { HomeWizard, type PlanResult } from './HomeWizard'
 import { ReplaceDraftConfirm } from './ReplaceDraftConfirm'
+import { NewWeekConfirm } from './NewWeekConfirm'
+import { markNewWeekCopy } from '../lib/newWeekCopy'
 
 interface Props {
   onContinue: () => void
   /** Slice 46: a finished Planera pass sheet (questions, Tomt pass or mall). */
   onPlan: (plan: PlanResult) => void
   onReceive: (session: Session) => void
+  onNewWeek: (session: Session) => void
   /** Slice 46 E1: the footer rows live inside the start pane (App owns admin + update state). */
   foot: ReactNode
 }
 
-export function Home({ onContinue, onPlan, onReceive, foot }: Props) {
+export function Home({ onContinue, onPlan, onReceive, onNewWeek, foot }: Props) {
   const planBtn = useRef<HTMLButtonElement>(null)
   const [draft, setDraft] = useState(() => loadDraft())
   const [confirmClear, setConfirmClear] = useState(false)
-  useBodyScrollLock(confirmClear)
+  const [confirmNewWeek, setConfirmNewWeek] = useState(false)
+  useBodyScrollLock(confirmClear || confirmNewWeek)
   const [wizardOpen, setWizardOpen] = useState(false)
   const [receiveOpen, setReceiveOpen] = useState(false)
   const [code, setCode] = useState('')
   const [receiveError, setReceiveError] = useState<string | null>(null)
   const [pendingReceive, setPendingReceive] = useState<Session | null>(null)
+
+  function handleNewWeek() {
+    setConfirmNewWeek(false)
+    const current = loadDraft()
+    if (!current || countSessionItems(current) < 1) return
+    const started = startNewWeek(current)
+    saveDraft(started.session)
+    markNewWeekCopy(started.session.id)
+    onNewWeek(started.session)
+  }
 
   function handleWizardFinish(plan: PlanResult) {
     setWizardOpen(false)
@@ -87,6 +103,16 @@ export function Home({ onContinue, onPlan, onReceive, foot }: Props) {
           >
             {UI.homeWizardPrimary}
           </button>
+          {draft && countSessionItems(draft) >= 1 && (
+            <button
+              type="button"
+              className="btn-text home-new-week"
+              aria-label={UI.newWeekAria}
+              onClick={() => setConfirmNewWeek(true)}
+            >
+              {UI.newWeek}
+            </button>
+          )}
           {draft && (
             <button
               type="button"
@@ -180,6 +206,10 @@ export function Home({ onContinue, onPlan, onReceive, foot }: Props) {
             </div>
           </div>
         </div>
+      )}
+
+      {confirmNewWeek && (
+        <NewWeekConfirm onCancel={() => setConfirmNewWeek(false)} onConfirm={handleNewWeek} />
       )}
 
       {pendingReceive && (
