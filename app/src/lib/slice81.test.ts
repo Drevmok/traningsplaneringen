@@ -135,7 +135,7 @@ describe('Slice 81 — Lättare byter bara activityId (B1)', () => {
     assert.equal(render(s).includes('share-experienced'), false)
   })
 
-  it('SLICE_NUMBER is 81', () => {
-    assert.equal(SLICE_NUMBER, '81')
+  it('SLICE_NUMBER is 82', () => {
+    assert.equal(SLICE_NUMBER, '82')
   })
 })

@@ -214,6 +214,13 @@ export default function App() {
     setView('builder')
   }
 
+  function goNewWeek(next: Session) {
+    patchTips(markChooseOrBuild)
+    setSession(withComputedTotal(next))
+    setHallStartFloor(false)
+    setView('builder')
+  }
+
   function openRunFromBuilder() {
     if (countSessionItems(session) < 1) return
     autosave.flush()
@@ -376,7 +383,7 @@ export default function App() {
               {UI.shareBad}
             </p>
           )}
-          <Home onContinue={goContinue} onPlan={finishPlan} onReceive={receiveSession} foot={footerRows('home')} />
+          <Home onContinue={goContinue} onNewWeek={goNewWeek} onPlan={finishPlan} onReceive={receiveSession} foot={footerRows('home')} />
         </>
       ) : view === 'admin' ? (
         adminView ? (

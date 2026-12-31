@@ -1601,6 +1601,11 @@ textarea.export-url {
   opacity: 0.85;
 }
 
+.home-new-week {
+  min-height: 44px;
+  color: inherit;
+}
+
 .home-clear {
   min-height: 44px;
   margin-top: 4px;

@@ -1,6 +1,6 @@
 # Slice 82 — Beslut (A–E)
 
-**Status:** **UTKAST**, inte låst.  
+**Status:** **LÅST** `A1 B1 C1 D1 E1` (PO-låst, Effort S).  
 **Bas:** main @ `4a285eb` (Slice 81).
 
 ## Vilka val behöver Christoffer?

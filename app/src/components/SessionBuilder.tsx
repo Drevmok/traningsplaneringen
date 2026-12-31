@@ -68,6 +68,9 @@ const samePass = (a: Session, b: Session) => JSON.stringify(a) === JSON.stringif
 const failToasted = new Set<string>()
 /** Slice 63: id of the copy Ny vecka just made, while «Gör Teknik ett steg svårare» is still offered. */
 let stepWeekId: string | null = null
+export function markNewWeekCopy(id: string): void {
+  stepWeekId = id
+}
 
 const ClubPublishDialog = lazy(() => import('./AdminDetailPanel').then((m) => ({ default: m.ClubPublishDialog })))
 const AdminDetailPanel = lazy(() => import('./AdminDetailPanel').then((m) => ({ default: m.AdminDetailPanel })))
